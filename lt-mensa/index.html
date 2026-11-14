@@ -1,0 +1,495 @@
+<title>LT 2026 Stavanger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: phone-first app shell — sticky header, one scrolling view, fixed bottom tab bar.
+   Category colours borrow from old Stavanger wooden-house paint: oker, oksblod, skifergrønn, plomme, stålblå. */
+:root{
+  --bg:#f2f5f6; --surface:#ffffff; --surface-2:#e8eef1; --line:#d5dee3;
+  --ink:#15212b; --ink-2:#4a5a66; --ink-3:#7a8994;
+  --accent:#0f5c78; --accent-ink:#ffffff; --now:#c2410c; --now-soft:#fde7dc;
+  --c-mat:#a8721a; --c-mat-soft:#f6ead2;
+  --c-talk:#9a3b2c; --c-talk-soft:#f5e0db;
+  --c-act:#3f7454; --c-act-soft:#dcece2;
+  --c-fest:#74468a; --c-fest-soft:#ece0f1;
+  --c-meet:#365f86; --c-meet-soft:#dde7f1;
+  --shadow:0 1px 2px rgba(21,33,43,.06),0 4px 14px rgba(21,33,43,.06);
+  --f-display:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px; --nav-h:64px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1419; --surface:#151f26; --surface-2:#1c2830; --line:#2a3842;
+  --ink:#e8eef2; --ink-2:#a9b8c2; --ink-3:#7c8c97;
+  --accent:#5fb4d4; --accent-ink:#06202b; --now:#ff8a4c; --now-soft:#3a2216;
+  --c-mat:#e0ad52; --c-mat-soft:#2f2614;
+  --c-talk:#e8846f; --c-talk-soft:#33201b;
+  --c-act:#79c196; --c-act-soft:#18291f;
+  --c-fest:#c49ad8; --c-fest-soft:#2a1f30;
+  --c-meet:#86b3df; --c-meet-soft:#1a2633;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d1419; --surface:#151f26; --surface-2:#1c2830; --line:#2a3842;
+  --ink:#e8eef2; --ink-2:#a9b8c2; --ink-3:#7c8c97;
+  --accent:#5fb4d4; --accent-ink:#06202b; --now:#ff8a4c; --now-soft:#3a2216;
+  --c-mat:#e0ad52; --c-mat-soft:#2f2614;
+  --c-talk:#e8846f; --c-talk-soft:#33201b;
+  --c-act:#79c196; --c-act-soft:#18291f;
+  --c-fest:#c49ad8; --c-fest-soft:#2a1f30;
+  --c-meet:#86b3df; --c-meet-soft:#1a2633;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{display:flex;align-items:baseline;gap:8px;min-width:0}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand span{color:var(--ink-2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{margin-left:auto;text-align:right;line-height:1.2}
+.clock b{font-family:var(--f-display);font-size:20px;font-weight:700;display:block}
+.clock small{color:var(--ink-3);font-size:12px}
+
+main section{display:flex;flex-direction:column;gap:16px;padding-block:16px}
+.label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* Hero meal card */
+.meal{border-radius:var(--r);padding:16px 18px;background:var(--c-mat-soft);color:var(--ink);display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end}
+.meal .label{color:var(--c-mat)}
+.meal h2{font-size:30px;font-weight:800;line-height:1.05}
+.meal .when{font-size:15px;color:var(--ink-2)}
+.meal .count{text-align:right;font-family:var(--f-display);font-weight:700;font-size:18px;color:var(--c-mat);grid-row:1 / span 3;grid-column:2;align-self:center}
+.meal .count small{display:block;font-family:var(--f-body);font-size:12px;font-weight:600;color:var(--ink-2)}
+.meal.on{background:var(--c-mat);color:#fff}
+.meal.on .label,.meal.on .when,.meal.on .count,.meal.on .count small{color:#fff}
+
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chip-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.chip-stat b{display:block;font-size:14px}
+.chip-stat span{font-size:12px;color:var(--ink-2);display:block}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink-3);margin-right:6px;vertical-align:1px}
+.dot.ok{background:var(--c-act)}
+
+.banner{border-radius:var(--r);padding:18px;background:var(--accent);color:var(--accent-ink)}
+.banner h2{font-size:24px}
+.banner p{margin:.3em 0 0}
+
+/* Event rows */
+.list{display:flex;flex-direction:column;gap:8px}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:12px 8px 12px 14px;align-items:start;cursor:pointer;text-align:left;width:100%}
+.ev .t{font-weight:700;font-size:15px;min-width:52px;line-height:1.3}
+.ev .t small{display:block;color:var(--ink-3);font-weight:500;font-size:12px}
+.ev .body{min-width:0}
+.ev h3{font-size:16.5px;font-weight:700;line-height:1.25}
+.ev .who{color:var(--ink-2);font-size:14px}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.tag.cat{color:var(--cc);background:var(--cs)}
+.tag.now{background:var(--now);color:#fff}
+.tag.soon{background:var(--now-soft);color:var(--now)}
+.star{border:0;background:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink-3);margin-top:-6px}
+.star svg{width:22px;height:22px}
+.star[aria-pressed="true"]{color:#d99a0b}
+.star[aria-pressed="true"] svg path{fill:currentColor}
+.ev.past{opacity:.5}
+.ev.live{border-color:var(--now);box-shadow:0 0 0 1px var(--now)}
+.ev .more{grid-column:2 / span 2;color:var(--ink-2);font-size:14.5px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.ev .more p{margin:0}
+.ev .more ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.ev .more li{display:grid;grid-template-columns:48px 1fr;gap:8px}
+.ev .more .extra{background:var(--surface-2);border-radius:10px;padding:8px 10px;color:var(--ink)}
+
+.cat-mat{--cc:var(--c-mat);--cs:var(--c-mat-soft)}
+.cat-talk{--cc:var(--c-talk);--cs:var(--c-talk-soft)}
+.cat-act{--cc:var(--c-act);--cs:var(--c-act-soft)}
+.cat-fest{--cc:var(--c-fest);--cs:var(--c-fest-soft)}
+.cat-meet{--cc:var(--c-meet);--cs:var(--c-meet-soft)}
+.ev .t{color:var(--cc)}
+
+/* Program controls */
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 4px;cursor:pointer;text-align:center;line-height:1.15}
+.day b{display:block;font-family:var(--f-display);font-size:16px}
+.day small{color:var(--ink-3);font-size:12px}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day[aria-pressed="true"] small{color:inherit;opacity:.75}
+.day .todaymark{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--now);height:13px}
+.day[aria-pressed="true"] .todaymark{color:var(--now)}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}
+.filters::-webkit-scrollbar{display:none}
+.f{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap;color:var(--ink-2)}
+.f[aria-pressed="true"]{background:var(--cs,var(--ink));color:var(--cc,var(--bg));border-color:var(--cc,var(--ink))}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:11px 14px 11px 40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3)}
+.slot{display:flex;flex-direction:column;gap:8px}
+.slot-h{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3);font-weight:600;margin-top:6px}
+.slot-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.nowline{display:flex;align-items:center;gap:8px;color:var(--now);font-weight:700;font-size:13px}
+.nowline::after{content:"";flex:1;height:2px;background:var(--now);border-radius:2px}
+.empty{color:var(--ink-2);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center}
+
+/* Activity + info cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:18px}
+.card p{margin:0;color:var(--ink-2)}
+.kv{display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 12px;font-size:14.5px;margin:0}
+.kv dt{color:var(--ink-3);font-weight:600}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.code{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--cc,var(--accent));border-radius:8px;padding:2px 4px 2px 10px;font-weight:700;letter-spacing:.03em;background:var(--surface-2)}
+.code button{border:0;background:var(--surface);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+table.meals{width:100%;border-collapse:collapse;font-size:14.5px}
+table.meals th,table.meals td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.meals th{color:var(--ink-3);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+table.meals tr.today td{background:var(--c-mat-soft)}
+table.meals td:first-child{font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--ink-3)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+nav.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--ink-3);font-size:11.5px;font-weight:600}
+nav.tabs svg{width:23px;height:23px}
+nav.tabs a[aria-current="page"]{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 14px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;z-index:7}
+@media (prefers-reduced-motion:no-preference){.ev .more{animation:fade .18s ease-out}@keyframes fade{from{opacity:0;transform:translateY(-3px)}}}
+@media (min-width:560px){.meal h2{font-size:36px}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>LT 2026</b><span>Scandic Stavanger Forus</span></div>
+  <div class="clock"><b class="num" id="clk">--:--</b><small id="clkday"></small></div>
+</div></header>
+
+<main class="wrap">
+  <section id="v-na" aria-label="Nå"></section>
+  <section id="v-program" aria-label="Program" hidden>
+    <div class="days" id="days"></div>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Søk i hele programmet: foredrag, navn, sted …" autocomplete="off" aria-label="Søk i programmet"></div>
+    <div class="filters" id="filters"></div>
+    <div id="prog"></div>
+  </section>
+  <section id="v-aktiviteter" aria-label="Aktiviteter" hidden></section>
+  <section id="v-mitt" aria-label="Mitt program" hidden></section>
+  <section id="v-info" aria-label="Info" hidden></section>
+</main>
+
+<nav class="tabs" aria-label="Hovedmeny"><div class="in">
+  <a href="#na" data-v="na"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Nå</a>
+  <a href="#program" data-v="program"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Program</a>
+  <a href="#aktiviteter" data-v="aktiviteter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Aktiviteter</a>
+  <a href="#mitt" data-v="mitt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>Mitt</a>
+  <a href="#info" data-v="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</a>
+</div></nav>
+
+<script>
+"use strict";
+/* ---------- Data (kilde: lt.mensa.no, programoversikt oppdatert 13.11.26) ---------- */
+const DAYS=[
+  {key:"tor",name:"Torsdag",short:"Tor",date:12},
+  {key:"fre",name:"Fredag",short:"Fre",date:13},
+  {key:"lor",name:"Lørdag",short:"Lør",date:14},
+  {key:"son",name:"Søndag",short:"Søn",date:15}];
+const CATS={mat:"Mat",talk:"Foredrag",act:"Aktivitet",fest:"Sosialt",meet:"Møte"};
+const R="Hotellets restaurant";
+const E=[
+ // Torsdag
+ {d:0,s:"11:30",e:"15:30",t:"Åpen dag for lærere",who:"Om elever med stort læringspotensial",c:"meet",p:"Scandic Stavanger Forus",x:"Fagdag for lærere om elever med stort og ekstraordinært læringspotensial."},
+ {d:0,s:"16:30",e:"17:30",t:"Velkommen!",who:"Komitéleder Dagfinn",c:"fest",p:"Valhall 1",x:"Kort velkomsttale, så speedfriendling og felles oppgaver for å bli kjent."},
+ {d:0,s:"17:30",e:"19:00",t:"Middag",c:"mat",p:R,meal:1},
+ {d:0,s:"19:00",e:"01:00",t:"Pokerturnering",c:"act",p:"Valhall 1",x:"Texas Hold’em no limit, 200 kr freezeout. Premie til finalebordet (9 spillere, egen dealer). Løpende Sit N Go-bord (6 spillere, 100 kr). 5 % av innsatsen går til Barnekreftforeningen.",pay:"Påmelding: Vipps 200 kr til 900 82 872"},
+ {d:0,s:"19:30",e:"22:30",t:"Blood on the Clocktower",c:"act",p:"Valhall 3",x:"Sosialt deduksjonsspill med bedrag, logikk og overtalelse. To grupper à inntil 15. Regler forklares før start, alle er velkomne.",pay:"Påmelding via skjema (lenke under Aktiviteter)"},
+ {d:0,s:"23:00",e:"03:00",t:"Nachspiel",c:"fest",p:"Rom 229",x:"Kontakt edruvakt ved behov.",open:1},
+ // Fredag
+ {d:1,s:"06:30",e:"09:30",t:"Frokost",c:"mat",p:R,meal:1},
+ {d:1,s:"10:00",e:"10:45",t:"Min vei til forfatterskapet",who:"Matilde Sundquist",c:"talk",p:"Valhall 1",x:"Permittert rett før nyttår, og plutselig fantes tiden. Om nyttårsforsettet å bli forfatter i 2026: hva hun har lært, og hvordan people pleaseren i henne måtte dø for at boka skulle bli skrevet."},
+ {d:1,s:"10:00",e:"10:45",t:"Høyt læringspotensial",who:"Anne-Maren Meland",c:"talk",p:"Valhall 2",x:"Talentveileder og ressurslærer i Stavangerskolen. Hvem er barna med stort læringspotensial, hva trenger de fra oss voksne, og hvordan kan skole og hjem skape rom for mestring og læringsglede?"},
+ {d:1,s:"11:00",e:"11:45",t:"Hestedop mot depresjon",who:"Johannes Svensøy",c:"talk",p:"Valhall 1",x:"Lege og leder i NOTAK. Kort om psykedelisk historie, hvorfor og hvordan ketaminassistert psykoterapi brukes mot behandlingsresistent depresjon, og hvilke muligheter andre psykedelika kan ha i medisinen."},
+ {d:1,s:"11:00",e:"11:45",t:"Turbulens til besvær",who:"Oddbjørn Kildal",c:"talk",p:"Valhall 2",x:"Hva er turbulens, og har vi gode modeller for turbulent strømning rundt hengebruene våre? Et kræsjkurs i bruaerodynamikk og hvorfor bruene ikke faller ned støtt og stadig."},
+ {d:1,s:"12:00",e:"12:45",t:"Flokken – mennesker og dyr fra istid til vikingtid",who:"Kristin Armstrong-Oma",c:"talk",p:"Valhall 1",x:"Professor i arkeologi og direktør ved Arkeologisk museum, UiS. Om hvordan dyr har formet samfunn, kultur og religion: ravner i vikingtid, sauer i bronsealderen i Rogaland og hester som følgesvenner i jernalderen."},
+ {d:1,s:"13:00",e:"14:00",t:"Lunsj",c:"mat",p:R,meal:1},
+ {d:1,s:"14:00",e:"14:45",t:"Profesjonell testutvikling",who:"Olav H. Dørum",c:"talk",p:"Valhall 1",x:"Mannen bak Mensa Norges hjemmetester. Bak kulissene: hva intelligens er, hvordan oppgaver lages, hvordan data analyseres for å bygge en pålitelig test, og vanlige feller."},
+ {d:1,s:"14:00",e:"17:00",t:"Blood on the Clocktower",c:"act",p:"Valhall 3",x:"Runde to. Stol ikke på noen. Mistenk alle. Ha det gøy.",pay:"Påmelding via skjema (lenke under Aktiviteter)"},
+ {d:1,s:"15:00",e:"15:45",t:"Sekundene som forandrer livet",who:"Stein Torjusen",c:"talk",p:"Valhall 1",x:"Et langt liv i politiet. En dramatisk gisselsituasjon, to døgn i isolasjon og lange avhør hos Spesialenheten. Om beslutninger tatt på sekunder og gransket i årevis."},
+ {d:1,s:"16:00",e:"16:45",t:"Om universet og vår plass i det",who:"Maria Hammerstrøm",c:"talk",p:"Valhall 1",x:"Astrofysiker og redaktør i tidsskriftet Astronomi, forfatter av Den lille boka om universet. Svar på noen av undringene vi har om universet."},
+ {d:1,s:"17:00",e:"18:00",t:"Crossfit",who:"Med Helge",c:"act",p:"Crossfit Centrum, Forusparken 32 (ca. 1 km)",x:"Tilpasset både nybegynnere og viderekomne.",pay:"Vipps 200 kr til 419 36 663, merk «Crossfit» (frist 05.11)"},
+ {d:1,s:"18:00",e:"23:00",t:"Fargefest",c:"fest",p:"Restauranten og fellesområdet",x:"Kle deg i én farge fra topp til tå, drapér deg i flere, eller kom som du er. Prisutdeling og en overraskelse i løpet av kvelden."},
+ {d:1,s:"18:30",e:"20:00",t:"Middag",c:"mat",p:R,meal:1},
+ {d:1,s:"20:00",e:"21:00",t:"Sigarrøyking",who:"Med Edvard Middelthon",c:"act",p:"Uteområdet ved Valhall 1",x:"Ta med egen sigar eller kjøp av Edvard. 5–20 deltakere.",pay:"Påmelding: PM til Edvard eller SMS 954 43 977"},
+ {d:1,s:"21:15",e:"22:15",t:"Overraskelse!",c:"fest",p:"Fargefesten"},
+ {d:1,s:"23:00",e:"03:00",t:"Nachspiel",c:"fest",p:"Rom 227, 229, 231, 242 og 244",x:"Kontakt edruvakt ved behov.",open:1},
+ // Lørdag
+ {d:2,s:"07:00",e:"10:30",t:"Frokost",c:"mat",p:R,meal:1},
+ {d:2,s:"10:00",e:"10:45",t:"Obskure historier fra Egypt",who:"Fredrik Hagen",c:"talk",p:"Valhall 1",x:"Papyrus, kildene lærebøkene glemmer: graviditetstester, moralsk fordervende manuskripter som ble holdt skjult i generasjoner, magi og forbannelsesritualer."},
+ {d:2,s:"10:00",e:"10:45",t:"EuroBonus-jeger i 20 år",who:"Zeala Fortescue",c:"talk",p:"Valhall 2",x:"Bonuspoeng er en valuta uten sentralbank. Hva er et poeng verdt, når er business class et godt kjøp, og hvordan dynamisk prising og devaluering flytter målstreken."},
+ {d:2,s:"11:00",e:"11:45",t:"Vern og hvite løgner",who:"Thea H. Sola",c:"talk",p:"Valhall 1",x:"Arkitekt bak fargeveilederen for Trehusbyen. Har Stavanger alltid vært hvit? Om fargene før titanhvitt, og hvordan hvitfargen fikk kulturell og symbolsk makt."},
+ {d:2,s:"11:00",e:"11:45",t:"Å ta seg fjell over hodet",who:"Edvard Middelthon",c:"talk",p:"Valhall 2",x:"Et skråblikk fra en redningsleder ved Hovedredningssentralen. Om redningstjenesten, og hva du kan gjøre for å minimere skaden når uhellet er ute."},
+ {d:2,s:"11:00",e:"13:00",t:"Byvandring i Stavanger",c:"act",p:"Turistinformasjonen, Strandkaien 61",x:"Gratis guidet tur i sentrum, ca. 2 timer. Ta buss til sentrum og møt opp på Strandkaien kl. 11.00.",pay:"Påmelding på e-post til lt2026@mensa.no (frist 06.11)"},
+ {d:2,s:"12:00",e:"12:45",t:"Synestesi",who:"Bruno Laeng",c:"talk",p:"Valhall 1",x:"Å høre farger, se lyder og smake berøringer. Et av de mest gåtefulle fenomenene i menneskelig bevissthet, og hvorfor det kan være et kreativt hjelpemiddel."},
+ {d:2,s:"13:00",e:"14:00",t:"Lunsj",c:"mat",p:R,meal:1},
+ {d:2,s:"14:00",e:"14:45",t:"«Psykologisk far»",who:"Håvard Moen",c:"talk",p:"Valhall 1",x:"En personlig og filosofisk fortelling om farsrollen og livet, og barn og voksnes følelsesmessige behov etter relasjonsbrudd. Utvidet versjon av miniforedraget fra LT Hamar 2021."},
+ {d:2,s:"14:00",e:"14:45",t:"Pain Reprocessing Therapy",who:"Charlotte Thoresen",c:"talk",p:"Valhall 2",x:"Hva om smerte og fatigue ikke alltid betyr at noe er galt i kroppen? Om hvordan hjernen kan skape og opprettholde slike tilstander."},
+ {d:2,s:"15:15",e:"16:30",t:"Generalforsamling",who:"Styret i Mensa Norge",c:"meet",p:"Valhall 1",x:"Se innkallingen du har fått på e-post."},
+ {d:2,s:"16:10",e:"18:30",t:"Ølsmaking hos Lervig",c:"act",p:"Lervig Bryggeri, Vierveien 1",x:"Omvisning og ølsmaking. Felles maxitaxi fra hotellet kl. 16.10, tilbake ca. 18.30.",pay:"Vipps 650 kr til 984 48 392, inkl. taxi (frist 06.11)"},
+ {d:2,s:"17:45",e:"19:15",t:"Quiz med Fredrik",who:"Fredrik Strandabø",c:"fest",p:"Fellesområdet",x:"Quiz for alle før middag. Nivået er lovet tatt ned et hakk eller to."},
+ {d:2,s:"19:30",e:"23:00",t:"Festmiddag",who:"Konferansierer Dagfinn Møller Nielsen og Elisabeth Norland",c:"mat",p:"Valhall (hele salen)",x:"Finstasen på! Duk og dekket bord, prisutdelinger og underholdning.",meal:1},
+ {d:2,s:"23:00",e:"03:00",t:"Nachspiel",c:"fest",p:"Rom 227, 229, 231, 242 og 244",x:"Kontakt edruvakt ved behov.",open:1},
+ // Søndag
+ {d:3,s:"07:00",e:"10:30",t:"Frokost",c:"mat",p:R,meal:1},
+ {d:3,s:"10:30",e:"13:00",t:"M-talks",who:"Minitalks av og for medlemmer",c:"talk",p:"Valhall 1",x:"Vi runder av landstreffet med korte foredrag.",sub:[
+   ["10:30","Robotstøvsuger på rullebanen – Anna Madsen"],
+   ["10:45","Når Staten begår nødvendige overtramp – Ståle Sjøvoll"],
+   ["11:00","40-års jubileum for superhelter – Lars Bendik Furnes"],
+   ["11:15","Yggdrasil – Europas største privatfinansierte prosjekt i nåtid – Siv Hanne Løkkesveen"],
+   ["11:30","Pause"],
+   ["11:45","Standup – Richard Bing"],
+   ["12:00","Friheten til å være middelmådig – Nicklas Jørgensen"],
+   ["12:15","Kanarifuglen på jobb – hva nevrodivergente avdekker på arbeidsplassen – Benedikte Dahl"],
+   ["12:30","SemaCourse. Fra vibecoding til Europastrukturer – Nicolai Jørgensen"],
+   ["12:45","Kjøp og arbeid på slektsgård – Øystein Herskedal"]]},
+ {d:3,s:"13:00",e:"14:00",t:"Lunsj",c:"mat",p:R,meal:1,x:"Siste måltid. Takk for i år!"}
+];
+E.forEach((e,i)=>e.id="e"+i);
+
+const ACTS=[
+ {t:"Brettspillrom og konsollrom",c:"act",when:"Hele helgen, døgnåpent",where:"Møterom Brage og Snorre, 2. etasje",x:"Som alltid egne spillrom. Ta gjerne med egne spill."},
+ {t:"Pokerturnering",c:"act",when:"Torsdag 19.00–01.00",where:"Valhall 1",pay:"Vipps 200 kr til 900 82 872",x:"Texas Hold’em no limit, freezeout. Løpende Sit N Go (100 kr). 5 % til Barnekreftforeningen.",copy:["90082872"]},
+ {t:"Blood on the Clocktower",c:"act",when:"Torsdag 19.30–22.30 og fredag 14.00–17.00",where:"Valhall 3",pay:"Påmelding via skjema",link:["Meld deg på","https://forms.gle/oTqxu3Fvp4eb8cA37"],x:"To grupper à inntil 15. Spørsmål: Eivind (eivind@gluping.no) eller Aina (aina@smavik.no)."},
+ {t:"Crossfit",c:"act",when:"Fredag 17.00–18.00",where:"Crossfit Centrum, Forusparken 32 (ca. 1 km)",pay:"Vipps 200 kr til 419 36 663, merk «Crossfit». Frist var 05.11.",copy:["41936663"]},
+ {t:"Sigarrøyking",c:"act",when:"Fredag 20.00",where:"Uteområdet ved Valhall 1",pay:"PM til Edvard Middelthon eller SMS 954 43 977",x:"Ta med egen sigar eller kjøp av Edvard. 5–20 deltakere.",copy:["95443977"]},
+ {t:"Byvandring i Stavanger",c:"act",when:"Lørdag 11.00–13.00",where:"Turistinformasjonen, Strandkaien 61",pay:"Gratis. E-post til lt2026@mensa.no (frist var 06.11)",x:"Guidet tur i sentrum, ca. 2 timer. Ta buss til sentrum og møt opp kl. 11.00."},
+ {t:"Ølsmaking og omvisning hos Lervig",c:"act",when:"Lørdag 16.30–18.00 (taxi fra hotellet 16.10)",where:"Lervig Bryggeri, Vierveien 1",pay:"Vipps 650 kr til 984 48 392, inkl. maxitaxi t/r. Frist var 06.11.",copy:["98448392"]},
+ {t:"Gratis inngang på Museum Stavanger",c:"fest",when:"Hele LT-helgen",where:"8 museer i MUST",pay:"Gratis: vis medlemskortet",link:["museumstavanger.no","https://www.museumstavanger.no/"]},
+ {t:"Norsk Oljemuseum",c:"fest",when:"Tor–lør 10–16, søn 10–18",where:"Kjeringholmen 1A, Stavanger",pay:"Bestill selv, 20 % rabatt",code:"Mensa1126",x:"Koden virker både i kassa og på nett.",link:["norskolje.museum.no","https://www.norskolje.museum.no/"]},
+ {t:"Escaperoom og Quizy",c:"fest",when:"Tor–lør 12.00–19.30",where:"Real Escape Game, FOMO / Grenseveien 21 (ca. 1 km)",pay:"Bestill selv, 20 % rabatt",code:"MENSA26",x:"5 escaperom og Quizy (4–12 spillere på quizmaskiner). Si at du er fra Mensa, så får dere egen resultatliste.",link:["realescaperoom.no","http://realescaperoom.no/"]},
+ {t:"Klatring på Playground",c:"fest",when:"Tor–fre 10–21, lør 09–18",where:"Tvedtsenteret (ca. 2 km)",pay:"Bestill og betal selv",link:["playground.no","https://playground.no/"]},
+ {t:"Sauna",c:"fest",when:"Hele helgen, se åpningstider",where:"Hinnastranden, Luravika, Sandnes",pay:"Bestill selv. Damp Sauna: 30 % rabatt",code:"smartefolk",x:"Damp Sauna ved Hinnastranden · Felix, Rikke og Thea i Luravika (booksauna.no) · Sauna Sandnes.",link:["booksauna.no","https://booksauna.no/"]},
+ {t:"Helikoptertur fra Sola",c:"fest",when:"Hele helgen, etter avtale",where:"Stavanger lufthavn Sola",pay:"Ca. 2000 kr per person, 3–5 personer",x:"Avtales direkte med NorCopter.",link:["norcopter.com","https://norcopter.com/tjenester_opplevelse.html"]}
+];
+
+/* ---------- Time (Europe/Oslo wall clock) ---------- */
+const fmtParts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Oslo",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hourCycle:"h23"});
+function nowMin(){
+  if(typeof window.LT_NOW==="string"){const[a,b]=window.LT_NOW.split("T");const[y,mo,d]=a.split("-").map(Number);const[h,mi]=b.split(":").map(Number);return Date.UTC(y,mo-1,d,h,mi)/6e4}
+  const p={};for(const x of fmtParts.formatToParts(new Date()))p[x.type]=x.value;
+  return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute)/6e4;
+}
+const hm=s=>{const[h,m]=s.split(":").map(Number);return h*60+m};
+const base=d=>Date.UTC(2026,10,DAYS[d].date)/6e4;
+E.forEach(e=>{e.a=base(e.d)+hm(e.s);let b=base(e.d)+hm(e.e);if(b<=e.a)b+=1440;e.b=b});
+const START=base(0)+11*60, END=base(3)+14*60;
+function dayIndexOf(m){for(let i=0;i<4;i++){const s=base(i)+5*60;if(m>=s&&m<s+1440)return i}return -1}
+function dur(min){min=Math.max(0,Math.round(min));const d=Math.floor(min/1440),h=Math.floor(min%1440/60),m=min%60;
+  if(d)return d+" d "+h+" t";if(h)return h+" t"+(m?" "+m+" min":"");return m+" min"}
+const tidy=s=>s.replace(":",".");
+
+/* ---------- Favorites ---------- */
+let fav=new Set();
+try{fav=new Set(JSON.parse(localStorage.getItem("lt26fav")||"[]"))}catch(_){}
+function saveFav(){try{localStorage.setItem("lt26fav",JSON.stringify([...fav]))}catch(_){}}
+
+/* ---------- Helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>';
+let open=new Set();
+
+function evHTML(e,now,opts={}){
+  const live=now>=e.a&&now<e.b, past=now>=e.b, soon=!live&&e.a>now&&e.a-now<=30;
+  const isOpen=open.has(e.id);
+  const tags=[`<span class="tag cat">${CATS[e.c]}</span>`];
+  if(live)tags.unshift(`<span class="tag now">Pågår · ${dur(e.b-now)} igjen</span>`);
+  else if(soon)tags.unshift(`<span class="tag soon">Om ${dur(e.a-now)}</span>`);
+  if(e.p)tags.push(`<span class="tag">${esc(e.p)}</span>`);
+  if(opts.showDay)tags.push(`<span class="tag">${DAYS[e.d].name}</span>`);
+  const more=isOpen&&(e.x||e.sub||e.pay)?`<div class="more">${e.x?`<p>${esc(e.x)}</p>`:""}${e.sub?`<ol>${e.sub.map(r=>`<li><span class="num">${tidy(r[0])}</span><span>${esc(r[1])}</span></li>`).join("")}</ol>`:""}${e.pay?`<div class="extra">${esc(e.pay)}</div>`:""}</div>`:"";
+  const hasMore=!!(e.x||e.sub||e.pay);
+  return `<div class="ev cat-${e.c}${live?" live":""}${past&&!opts.noPast?" past":""}" data-id="${e.id}" role="button" tabindex="0" aria-expanded="${isOpen}">
+    <div class="t num">${tidy(e.s)}<small>${e.open?"→":"–"+tidy(e.e)}</small></div>
+    <div class="body"><h3>${esc(e.t)}</h3>${e.who?`<div class="who">${esc(e.who)}</div>`:""}<div class="meta">${tags.join("")}${hasMore&&!isOpen?'<span class="tag" style="background:none;padding-left:0">Les mer ›</span>':""}</div></div>
+    <button class="star" data-star="${e.id}" aria-pressed="${fav.has(e.id)}" aria-label="${fav.has(e.id)?"Fjern fra":"Legg til i"} mitt program">${STAR}</button>
+    ${more}</div>`;
+}
+
+/* ---------- Nå ---------- */
+function renderNow(){
+  const now=nowMin(), el=$("#v-na");
+  let h="";
+  if(now<base(0)){
+    h+=`<div class="banner"><div class="label" style="color:inherit;opacity:.8">Mensa Norges landstreff</div><h2>Starter om ${dur(START-now)}</h2><p>Torsdag 12. november, Scandic Stavanger Forus.</p></div>`;
+  }else if(now>=END){
+    h+=`<div class="banner"><h2>Takk for i år!</h2><p>LT 2026 i Stavanger er over. Vel hjem, og vi sees på neste landstreff.</p></div>`;
+  }
+  // Next / current meal
+  const meals=E.filter(e=>e.meal&&e.b>now).sort((a,b)=>a.a-b.a);
+  const m=meals[0];
+  if(m){
+    const on=now>=m.a;
+    h+=`<div class="meal${on?" on":""}"><div class="label">${on?"Serveres nå":"Neste måltid"}</div>
+      <h2>${esc(m.t)}</h2>
+      <div class="when num">${DAYS[m.d].name} ${tidy(m.s)}–${tidy(m.e)} · ${esc(m.p)}</div>
+      <div class="count num">${on?dur(m.b-now):dur(m.a-now)}<small>${on?"til det stenger":"til start"}</small></div></div>`;
+  }
+  // Status chips
+  const di=dayIndexOf(now);
+  const barOpen=di>=0&&di<3?(()=>{const t=now-base(di);return t>=600||t<90})():(di===3&&now-base(3)<90);
+  const nach=E.find(e=>e.open&&now>=e.a&&now<e.b);
+  if(now>=base(0)&&now<END)h+=`<div class="status">
+    <div class="chip-stat"><b><span class="dot${barOpen?" ok":""}"></span>Baren</b><span>${barOpen?"Åpen til 01.30":"Åpner 10.00"}</span></div>
+    <div class="chip-stat"><b><span class="dot ok"></span>Spillrom</b><span>Døgnåpent, 2. etg</span></div>
+    <div class="chip-stat"><b><span class="dot${nach?" ok":""}"></span>Nachspiel</b><span>${nach?esc(nach.p):"Fra 23.00"}</span></div></div>`;
+  // Ongoing
+  const live=E.filter(e=>!e.meal&&now>=e.a&&now<e.b).sort((a,b)=>a.a-b.a);
+  if(live.length)h+=`<div class="label">Pågår nå</div><div class="list">${live.map(e=>evHTML(e,now)).join("")}</div>`;
+  // Up next
+  const next=E.filter(e=>!e.meal&&e.a>now).sort((a,b)=>a.a-b.a);
+  if(next.length){
+    const first=next[0].a, horizon=Math.max(first+180, first);
+    const show=next.filter(e=>e.a<=horizon).slice(0,6);
+    h+=`<div class="label">Neste opp</div><div class="list">${show.map(e=>evHTML(e,now,{showDay:dayIndexOf(e.a)!==di})).join("")}</div>`;
+    h+=`<a class="f" style="align-self:flex-start;text-decoration:none" href="#program">Se hele programmet ›</a>`;
+  }
+  // Favourites today
+  const myNext=E.filter(e=>fav.has(e.id)&&e.b>now).sort((a,b)=>a.a-b.a).slice(0,3);
+  if(myNext.length)h+=`<div class="label">Fra mitt program</div><div class="list">${myNext.map(e=>evHTML(e,now,{showDay:true})).join("")}</div>`;
+  el.innerHTML=h;
+}
+
+/* ---------- Program ---------- */
+let curDay=(()=>{const n=nowMin();if(n>=END)return 3;const d=dayIndexOf(n);return d<0?0:d})();
+let curCat="all";
+function renderDays(){
+  const today=dayIndexOf(nowMin());
+  $("#days").innerHTML=DAYS.map((d,i)=>`<button class="day" data-day="${i}" aria-pressed="${i===curDay&&!$("#q").value.trim()}"><span class="todaymark">${i===today?"I dag":""}</span><b>${d.short}</b><small class="num">${d.date}. nov</small></button>`).join("");
+  $("#filters").innerHTML=[["all","Alt"],...Object.entries(CATS)].map(([k,v])=>`<button class="f ${k!=="all"?"cat-"+k:""}" data-cat="${k}" aria-pressed="${curCat===k}">${v}</button>`).join("");
+}
+function matches(e,q){if(!q)return true;const hay=[e.t,e.who,e.p,e.x,CATS[e.c],DAYS[e.d].name,e.sub&&e.sub.map(r=>r[1]).join(" ")].join(" ").toLowerCase();return q.split(/\s+/).every(w=>hay.includes(w))}
+function renderProgram(){
+  renderDays();
+  const now=nowMin(), q=$("#q").value.trim().toLowerCase();
+  let list=E.filter(e=>(q?true:e.d===curDay)&&(curCat==="all"||e.c===curCat)&&matches(e,q)).sort((a,b)=>a.a-b.a||a.t.localeCompare(b.t));
+  if(!list.length){$("#prog").innerHTML=`<div class="empty">Ingen treff${q?` på «${esc(q)}»`:""}. Prøv et annet ord eller en annen dag.</div>`;return}
+  let h="",lastKey="",nowShown=false;const showNowLine=!q&&dayIndexOf(now)===curDay;
+  for(const e of list){
+    if(showNowLine&&!nowShown&&e.a>now){h+=`<div class="nowline num">Nå ${fmtClock(now)}</div>`;nowShown=true}
+    const key=(q?DAYS[e.d].name+" ":"")+tidy(e.s);
+    if(key!==lastKey){h+=`<div class="slot-h num">${esc(key)}</div>`;lastKey=key}
+    h+=evHTML(e,now,{showDay:false,noPast:!!q});
+  }
+  $("#prog").innerHTML=`<div class="slot">${h}</div>`;
+}
+const fmtClock=m=>{const t=((m%1440)+1440)%1440;return String(Math.floor(t/60)).padStart(2,"0")+"."+String(t%60).padStart(2,"0")};
+
+/* ---------- Mitt program ---------- */
+function renderMine(){
+  const now=nowMin(), mine=E.filter(e=>fav.has(e.id)).sort((a,b)=>a.a-b.a);
+  let h=`<div><h2 style="font-size:26px">Mitt program</h2><p class="note" style="margin:.2em 0 0">Trykk på stjernen ved et punkt i programmet for å legge det til her. Lagres bare på denne enheten.</p></div>`;
+  if(!mine.length){h+=`<div class="empty">Ingen favoritter ennå. Gå til <a href="#program">Program</a> og trykk på ☆.</div>`}
+  else for(let d=0;d<4;d++){const l=mine.filter(e=>e.d===d);if(l.length)h+=`<div class="label">${DAYS[d].name} ${DAYS[d].date}. nov</div><div class="list">${l.map(e=>evHTML(e,now)).join("")}</div>`}
+  $("#v-mitt").innerHTML=h;
+}
+
+/* ---------- Aktiviteter ---------- */
+function codeHTML(c){return `<span class="code">${esc(c)}<button data-copy="${esc(c)}">Kopier</button></span>`}
+function renderActs(){
+  let h=`<div><h2 style="font-size:26px">Aktiviteter</h2><p class="note" style="margin:.2em 0 0">Påmeldte aktiviteter og tilbud i Stavanger hele helgen. Spørsmål: lt2026@mensa.no</p></div>`;
+  const grp=[["act","Arrangert av LT"],["fest","Rabatter og tilbud i byen"]];
+  for(const[c,label]of grp){
+    h+=`<div class="label">${label}</div><div class="grid2">`;
+    for(const a of ACTS.filter(a=>a.c===c)){
+      h+=`<div class="card cat-${a.c}"><h3>${esc(a.t)}</h3>
+        <dl class="kv"><dt>Når</dt><dd>${esc(a.when)}</dd><dt>Hvor</dt><dd>${esc(a.where)}</dd>${a.pay?`<dt>Pris/påm.</dt><dd>${esc(a.pay)}</dd>`:""}${a.code?`<dt>Kode</dt><dd>${codeHTML(a.code)}</dd>`:""}${a.copy?`<dt>Vipps/tlf</dt><dd>${a.copy.map(codeHTML).join(" ")}</dd>`:""}</dl>
+        ${a.x?`<p>${esc(a.x)}</p>`:""}${a.link?`<a href="${a.link[1]}" target="_blank" rel="noopener">${esc(a.link[0])} ↗</a>`:""}</div>`;
+    }
+    h+=`</div>`;
+  }
+  $("#v-aktiviteter").innerHTML=h;
+}
+
+/* ---------- Info ---------- */
+function renderInfo(){
+  const today=dayIndexOf(nowMin());
+  const rows=DAYS.map((d,i)=>{const ms=E.filter(e=>e.meal&&e.d===i);const g=t=>{const x=ms.find(e=>e.t===t||(t==="Middag"&&e.t==="Festmiddag"));return x?(x.t==="Festmiddag"?"Festmiddag ":"")+tidy(x.s)+"–"+tidy(x.e):"–"};
+    return `<tr class="${i===today?"today":""}"><td>${d.short}</td><td class="num">${g("Frokost")}</td><td class="num">${g("Lunsj")}</td><td class="num">${g("Middag")}</td></tr>`}).join("");
+  $("#v-info").innerHTML=`
+  <div><h2 style="font-size:26px">Praktisk info</h2><p class="note" style="margin:.2em 0 0">Mensa Norges landstreff, 12.–15. november 2026</p></div>
+  <div class="card cat-mat"><h3>Måltider</h3>
+    <div style="overflow-x:auto"><table class="meals"><thead><tr><th>Dag</th><th>Frokost</th><th>Lunsj</th><th>Middag</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">Tider fra programoversikten oppdatert 13.11. Siden for praktisk info oppgir lunsj 12–14 og kan være eldre. Kaffebuffé med kaffe, te, frukt og kake står i lobbyen hele dagen. Dagpakker inkluderer lunsj.</p></div>
+  <div class="grid2">
+  <div class="card"><h3>Hvor er hva</h3><dl class="kv">
+    <dt>Foredrag</dt><dd>Valhall 1, 2 og 3</dd><dt>Festmiddag</dt><dd>Valhall, slått sammen til én sal</dd>
+    <dt>Spillrom</dt><dd>Brage og Snorre, 2. etasje (opp trappen), døgnåpent</dd><dt>Konsollrom</dt><dd>2. etasje</dd>
+    <dt>Baren</dt><dd>Fellesområdet, 10.00–01.30 (drikkestopp 02.00)</dd>
+    <dt>Nachspiel</dt><dd>Fra 23.00. Tor: rom 229. Fre og lør: rom 227, 229, 231, 242 og 244. Kontakt edruvakt ved behov.</dd>
+    <dt>Registrering</dt><dd>Ved resepsjonen. Navneskilt og goodiebag. Bemannet store deler av torsdag og fredag.</dd>
+    <dt>Trening</dt><dd>Hotellets treningsrom er alltid åpent</dd></dl></div>
+  <div class="card"><h3>Adkomst</h3><dl class="kv">
+    <dt>Adresse</dt><dd>Scandic Stavanger Forus, Bjødnabeen 2, Stavanger</dd>
+    <dt>Fra Sola</dt><dd>Buss 42 til Midtbergmyrå, så 650 m å gå</dd>
+    <dt>Parkering</dt><dd>125 plasser i underetasjen, 125 kr/døgn. Gratis fredag 17 til søndag 17.</dd>
+    <dt>Til byen</dt><dd>Stavanger ca. 11 km, Sandnes ca. 5 km</dd></dl>
+    <a href="https://www.google.com/maps/search/Scandic+Stavanger+Forus+Bj%C3%B8dnabeen+2" target="_blank" rel="noopener">Åpne i kart ↗</a></div>
+  <div class="card"><h3>I nærheten</h3><dl class="kv">
+    <dt>Mat</dt><dd>Rema 1000 Travbanen (100 m), Coop Extra Petroleumsveien (600 m), man–lør 07–23</dd>
+    <dt>Apotek</dt><dd>Apotek 1 Forus (600 m), man–fre 09–18, lør 10–15</dd>
+    <dt>Senter</dt><dd>Tvedtsenteret (1,9 km), man–fre 10–20, lør 10–18</dd>
+    <dt>Vinmonopol</dt><dd>Kvadrat (2,6 km), man–fre 10–18, lør 10–16</dd></dl></div>
+  <div class="card"><h3>Kontakt</h3><dl class="kv">
+    <dt>Komiteen</dt><dd>${codeHTML("lt2026@mensa.no")}</dd>
+    <dt>Allergier</dt><dd>Gi beskjed til hotellet i god tid</dd>
+    <dt>Nettside</dt><dd><a href="https://lt.mensa.no/" target="_blank" rel="noopener">lt.mensa.no ↗</a></dd></dl>
+    <p class="note">Laget av en deltaker, ikke offisiell. Sjekk lt.mensa.no og Facebook-arrangementene ved endringer.</p></div>
+  </div>`;
+}
+
+/* ---------- Routing & events ---------- */
+const VIEWS=["na","program","aktiviteter","mitt","info"];
+function view(){const v=location.hash.slice(1);return VIEWS.includes(v)?v:"na"}
+function render(){
+  const v=view();
+  VIEWS.forEach(k=>$("#v-"+k).hidden=k!==v);
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="na")renderNow();else if(v==="program")renderProgram();else if(v==="mitt")renderMine();else if(v==="aktiviteter")renderActs();else renderInfo();
+}
+function tick(){
+  const n=nowMin(),t=((n%1440)+1440)%1440;
+  $("#clk").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+  const di=dayIndexOf(n);$("#clkday").textContent=di>=0?DAYS[di].name+" "+DAYS[di].date+". nov":"";
+}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1600)}
+document.addEventListener("click",ev=>{
+  const s=ev.target.closest("[data-star]");
+  if(s){ev.stopPropagation();const id=s.dataset.star;fav.has(id)?fav.delete(id):fav.add(id);saveFav();toast(fav.has(id)?"Lagt til i Mitt program":"Fjernet fra Mitt program");render();return}
+  const c=ev.target.closest("[data-copy]");
+  if(c){const v=c.dataset.copy;const done=()=>toast("Kopiert: "+v);
+    try{navigator.clipboard.writeText(v).then(done,()=>sel(c))}catch(_){sel(c)}return}
+  const d=ev.target.closest("[data-day]");if(d){curDay=+d.dataset.day;$("#q").value="";renderProgram();return}
+  const f=ev.target.closest("[data-cat]");if(f){curCat=f.dataset.cat;renderProgram();return}
+  const e=ev.target.closest(".ev");if(e&&!ev.target.closest("a")){const id=e.dataset.id;open.has(id)?open.delete(id):open.add(id);render()}
+});
+document.addEventListener("keydown",ev=>{if((ev.key==="Enter"||ev.key===" ")&&ev.target.classList&&ev.target.classList.contains("ev")){ev.preventDefault();ev.target.click()}});
+function sel(btn){const r=document.createRange();r.selectNodeContents(btn.parentNode.firstChild);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Merket – kopier manuelt")}
+$("#q").addEventListener("input",renderProgram);
+function jumpNow(){if(view()!=="program")return;const l=document.querySelector(".nowline");if(l){const y=l.getBoundingClientRect().top+scrollY-200;scrollTo(0,Math.max(0,y))}}
+addEventListener("hashchange",()=>{render();scrollTo(0,0);jumpNow()});
+tick();render();jumpNow();
+setInterval(()=>{tick();const v=view();if(v==="na"||v==="program"||v==="mitt"){if(!document.activeElement||document.activeElement.id!=="q")render()}},30000);
+</script>
