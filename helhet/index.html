@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helhet</title>
+<meta name="claude:search" content="Helhet er en klikkbar prototype av en helseapp for unge utøvere. Man logger trening, måltider, væske, søvn, humør, energi, skader og menssyklus, og får råd, varsler og en oppsummering til legen når signalene kan tyde på for lite energi (RED-S). Appen vises i en telefonramme med lilla og pastellfarger, med faner for Hjem, Logg, Innsikt og Meg.">
+<meta name="theme-color" content="#5b3fd0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Helhet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3fd0'/%3E%3Cpath d='M32 50S14 39 14 26a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ece6fb,#15111d);--card:light-dark(#ffffff,#211a2d);--ink:light-dark(#22184a,#f1ecff);--mut:light-dark(#5f5779,#b4abca);--line:light-dark(#ddd6ef,#3a3050);
+--vio:light-dark(#5b3fd0,#ab98ff);--on-vio:light-dark(#fff,#15111d);
+--p-rest:light-dark(#e1f2e8,#1c3127);--p-train:light-dark(#e6e2fb,#2a2444);--p-mens:light-dark(#fde5ec,#3a2130);--p-food:light-dark(#fff0d4,#372d1c);
+--green:light-dark(#2f8f58,#6fd39b);--pink:light-dark(#d63c72,#ff86b0);--amber:light-dark(#a86e00,#ffc54d);--red:light-dark(#c62a45,#ff7b8f);
+--frame:#1b1529}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--vio);font-weight:700}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;min-height:100%;margin:0 auto;padding:32px max(16px,5vw)}
+.intro h1{font-size:clamp(38px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800}
+.intro p{max-width:34em;margin:0 0 14px;font-size:17px}
+.intro .note{font-size:14px;color:var(--mut)}
+.intro ul{padding-left:1.1em;margin:0 0 16px;max-width:34em}
+.intro li{margin-bottom:6px}
+.phone{height:min(860px,calc(100vh - 48px));min-height:640px;border:11px solid var(--frame);border-radius:46px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -20px #2a1a6a55;position:relative}
+.screen{flex:1;overflow-y:auto;padding:22px 18px 28px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav[hidden]{display:none}
+nav button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mut);padding:6px 0;min-height:52px}
+nav button[aria-current=page]{color:var(--vio);font-weight:700}
+nav .plus span{width:46px;height:46px;border-radius:50%;background:var(--vio);color:var(--on-vio);display:grid;place-items:center}
+svg{display:block}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:800}
+h3{font-size:15px;margin:22px 0 10px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 6px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px}
+.banner{background:var(--p-food);border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner button{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.day{display:grid;gap:8px}
+.day button{background:none;border:0;display:grid;justify-items:center;gap:6px;padding:4px 0;text-align:center}
+.day .c{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;position:relative}
+.day .c.done::after{content:"";position:absolute;right:-2px;top:-2px;width:18px;height:18px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
+.day b{font-size:13px}.day small{font-size:13px;color:var(--mut);line-height:1.2}
+.msg{display:flex;gap:14px;align-items:flex-start}
+.msg p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.recs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.rec{scroll-snap-align:start;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.rec b{font-size:15px;line-height:1.2}.rec p{margin:0;font-size:14px;color:var(--mut);line-height:1.35}
+.f-rest{background:var(--p-rest)}.f-train{background:var(--p-train)}.f-mens{background:var(--p-mens)}.f-food{background:var(--p-food)}
+.quote{background:var(--vio);color:var(--on-vio);border-radius:20px;padding:18px;font-size:17px;font-weight:600;line-height:1.35}
+.quote small{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:6px}
+.lb{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
+.lb small{font-weight:400;color:var(--mut);font-size:13px;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--vio);border-color:var(--vio);color:var(--on-vio);font-weight:700}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:22px;line-height:1}
+.step output{font-weight:800;font-size:20px;min-width:4em;text-align:center}
+.faces{display:flex;gap:6px;flex-wrap:wrap}
+.faces button{background:none;border:3px solid transparent;border-radius:50%;padding:2px}
+.faces button[aria-pressed=true]{border-color:var(--vio)}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:16px;padding:10px 14px;margin-top:8px;min-height:56px;width:100%;border:0;text-align:left}
+.tog i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .2s}
+.tog i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tog[aria-checked=true] i{background:var(--green)}.tog[aria-checked=true] i::after{left:23px}
+.tog span small{display:block;color:var(--mut);font-size:13px}
+input[type=date],input[type=text],input[type=number]{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);min-height:44px}
+input[type=number]{width:7em}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--vio);color:var(--on-vio);font-weight:800;padding:14px;margin-top:22px;min-height:50px;font-size:16px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:700;margin-top:10px}
+.btn.danger{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+.stat span{font-size:13px;color:var(--mut)}
+.sig{background:var(--card);border-radius:16px;padding:14px;margin-bottom:8px;border-left:6px solid var(--mut)}
+.sig.amber{border-left-color:var(--amber)}.sig.red{border-left-color:var(--red)}.sig.info{border-left-color:var(--vio)}
+.sig b{display:block;font-size:15px}.sig p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.sig em{font-style:normal;font-size:13px;font-weight:700}
+.sig.amber em{color:var(--amber)}.sig.red em{color:var(--red)}.sig.info em{color:var(--vio)}
+.talk{background:var(--p-mens);border-radius:20px;padding:16px;margin-bottom:12px}
+.talk b{font-size:17px}.talk p{margin:6px 0 0;font-size:15px}
+.talk ul{margin:8px 0 0;padding-left:1.1em;font-size:15px}
+#chart{width:100%;height:190px}
+.fine{font-size:13px;color:var(--mut)}
+.src li{font-size:14px;margin-bottom:6px}
+textarea{width:100%;min-height:260px;font-size:14px;line-height:1.45;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:12px;resize:vertical}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.toast.on{opacity:1}
+.logo{width:72px;height:72px;margin-bottom:14px}
+@media (max-width:860px){
+ .wrap{grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+ .phone{order:1;border:0;border-radius:0;height:100dvh;min-height:0;box-shadow:none}
+ .intro{order:2;padding:28px 16px 40px}
+ .toast{bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section class="intro">
+  <h1>Helhet</h1>
+  <p>En prototype av appen fra RED-S-oppgaven. Du logger trening, måltider, væske, søvn, syklus og hvordan du har det, og appen gir råd og sier ifra når signalene peker mot for lite energi.</p>
+  <ul>
+   <li><b>Hjem</b> viser dagen din og råd tilpasset det du har logget.</li>
+   <li><b>+</b> åpner loggen for i dag.</li>
+   <li><b>Innsikt</b> viser utviklingen, varselsignaler for RED-S og en oppsummering du kan vise legen.</li>
+   <li><b>Meg</b> har innstillinger, kilder og nullstilling.</li>
+  </ul>
+  <p class="note">Appen teller ikke kalorier og spør aldri om vekt. Den kan fange opp signaler, men stiller ikke diagnose. Alt lagres bare i nettleseren din. På mobilen kan du legge den til på Hjem-skjermen.</p>
+ </section>
+ <div class="phone">
+  <main class="screen" id="screen" aria-live="polite"></main>
+  <nav aria-label="Hovedmeny" id="nav">
+   <button data-tab="hjem"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Hjem</button>
+   <button data-tab="historikk"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Logg</button>
+   <button data-tab="logg" class="plus" aria-label="Logg i dag"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
+   <button data-tab="innsikt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Innsikt</button>
+   <button data-tab="meg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.4-6.5 8-6.5s7 2 8 6.5"/></svg>Meg</button>
+  </nav>
+  <div class="toast" id="toast" role="status"></div>
+ </div>
+</div>
+<script>
+{
+const KEY='helhet-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const shift=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ds(d)};
+const diff=(a,b)=>Math.round((parse(a)-parse(b))/864e5);
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return ds(d)};
+const MON=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
+const fmt=s=>{const d=parse(s);return d.getDate()+'. '+MON[d.getMonth()]};
+const nb=(n,d=1)=>n.toFixed(d).replace('.',',');
+const TYPES=['Løping','Styrke','Fotball','Håndball','Svømming','Langrenn','Dans','Turn','Sykkel','Annet'];
+const PERF=['','Tyngre enn vanlig','Som vanlig','Lettere enn vanlig'];
+const blank=()=>({train:null,perf:0,meals:0,snacks:0,pre:false,post:false,water:0,mood:0,energy:0,sleep:0,period:false,sick:false,injury:false,worry:false});
+const SET0={v:2,name:'',age:'',cycle:true,noMen:false,hc:false,bsi:0,sample:false,logs:{}};
+
+function sample(){
+ let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;const pick=a=>a[Math.floor(rnd()*a.length)];
+ const logs={},t=today();
+ for(let i=-70;i<0;i++){
+  const k=shift(t,i),recent=i>=-14,tr=rnd()<0.68;
+  logs[k]={...blank(),train:tr?{type:pick(['Løping','Styrke','Fotball','Langrenn']),min:pick([45,60,75,90]),int:pick(['lett','middels','hard'])}:null,
+   perf:tr?(recent?pick([1,1,2]):pick([2,2,3])):0,
+   meals:recent?2+Math.round(rnd()*2):3+Math.round(rnd()),snacks:Math.round(rnd()*2),pre:tr&&rnd()<0.7,post:tr&&rnd()<(recent?0.3:0.8),
+   water:recent?4+Math.round(rnd()*3):6+Math.round(rnd()*3),mood:recent?2+Math.round(rnd()*1.6):3+Math.round(rnd()*2),
+   energy:recent?2+Math.round(rnd()*1.2):3+Math.round(rnd()*2),sleep:3+Math.round(rnd()*2),
+   period:(i>=-68&&i<=-64)||(i>=-40&&i<=-36),sick:i===-9||i===-22,injury:false,worry:false};
+ }
+ logs[t]={...blank(),meals:1,water:3,mood:4,energy:3,sleep:4};
+ return{...SET0,name:'Anna',age:'16',sample:true,logs};
+}
+function norm(x){
+ const s={...SET0,...x};s.logs={};
+ for(const k in (x.logs||{}))if(/^\d{4}-\d\d-\d\d$/.test(k))s.logs[k]={...blank(),...x.logs[k]};
+ return s;
+}
+let S=null;
+try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&raw.logs)S=norm(raw)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $=s=>document.querySelector(s);
+const scr=$('#screen');
+let tab=S?'hjem':'start',draftDate=today(),D=null,confirmReset=false,O={name:'',age:'',cyc:'yes',hc:false};
+if(!S)S={...SET0};
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+
+const FACE_COL=['','#e0566b','#f0974a','#f2c94c','#8cc96b','#3faa6a'];
+const FACE_LAB=['','Veldig dårlig','Dårlig','Helt ok','Bra','Veldig bra'];
+function face(n,size){
+ const m={1:'M13 27q7-6 14 0',2:'M13 26q7-3 14 0',3:'M13 25h14',4:'M13 23q7 4 14 0',5:'M12 22q8 8 16 0'}[n];
+ return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${FACE_COL[n]}"/><circle cx="14" cy="16" r="2.2" fill="#2b1d10"/><circle cx="26" cy="16" r="2.2" fill="#2b1d10"/><path d="${m}" stroke="#2b1d10" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+}
+const IC={
+ rest:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+ train:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--vio)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="4.5" r="2"/><path d="m6 21 4-6 3 2 1 4M10 15l1-6 4 3 3-1M11 9 7 10l-2 3"/></svg>',
+ mens:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+ food:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg>',
+ sun:'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--p-food)"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ logo:'<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--vio)"/><path d="M32 50S14 39 14 26a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="var(--on-vio)"/></svg>'
+};
+
+const L=()=>S.logs;
+const get=k=>L()[k]||null;
+/* dager fra og med i går og n dager bakover (i dag er ofte bare delvis logget) */
+function past(n){const t=today(),out=[];for(let i=1;i<=n;i++){const x=get(shift(t,-i));if(x)out.push(x)}return out}
+function incl(n){const x=get(today());return (x?[x]:[]).concat(past(n-1))}
+function periodStarts(){return Object.keys(L()).sort().filter(k=>L()[k].period&&!(get(shift(k,-1))||{}).period)}
+function cycleDay(){const s=periodStarts();return s.length?diff(today(),s[s.length-1])+1:null}
+const tracksCycle=()=>S.cycle&&!S.noMen;
+const age=()=>parseInt(S.age,10)||0;
+
+function signals(){
+ const out=[];
+ if(S.cycle&&S.noMen){
+  if(age()>=15)out.push({l:'red',k:'syklus',t:'Ikke fått mens ved 15 år',d:'Når mensen ikke har kommet ved 15 år, bør du snakke med lege. Det kan henge sammen med for lite energi.'});
+  else out.push({l:'info',k:'syklus',t:'Mensen har ikke startet ennå',d:'Det er helt vanlig i din alder. Huk av i Meg når den kommer, så følger appen med.'});
+ }else if(S.cycle){
+  const s=periodStarts();
+  if(s.length){
+   const since=diff(today(),s[s.length-1]);
+   if(since>=90)out.push({l:'red',k:'syklus',t:`Mensen har uteblitt i ${since} dager`,d:'Tre måneder eller mer uten mens er et av de viktigste varseltegnene på for lite energi. Snakk med lege eller helsesykepleier.'});
+   else if(since>35)out.push({l:'amber',k:'syklus',t:'Syklusen er lengre enn vanlig',d:`Det er ${since} dager siden forrige mens. Sykluser over 35 dager kan være et tegn på at kroppen sparer på energien.`});
+  }else out.push({l:'info',k:'syklus',t:'Ingen mens registrert ennå',d:'Huk av for mens i loggen de dagene du har mens, så kan appen følge med på syklusen.'});
+  if(S.hc)out.push({l:'info',k:'syklus',t:'Du bruker hormonell prevensjon',d:'Prevensjon kan gi blødninger som skjuler endringer i syklusen. Følg ekstra med på de andre signalene.'});
+ }
+ if(S.bsi>=2)out.push({l:'red',k:'skjelett',t:'Flere tretthetsbrudd siste år',d:'Gjentatte tretthetsbrudd er et sterkt tegn på at skjelettet ikke får nok energi. Snakk med lege.'});
+ else if(S.bsi===1)out.push({l:'amber',k:'skjelett',t:'Tretthetsbrudd siste år',d:'Tretthetsbrudd kan henge sammen med for lite energi over tid. Ta det opp med legen eller fysioterapeuten.'});
+ const r=past(14).filter(x=>x.energy);
+ if(r.length<7)out.push({l:'info',k:'data',t:'Logg minst én uke',d:`Du har logget ${r.length} av de siste 14 dagene. Appen trenger minst sju dager for å se mønstre.`});
+ else{
+  const avg=k=>r.reduce((s,x)=>s+(x[k]||0),0)/r.length;
+  const e=avg('energy'),m=avg('mood');
+  if(e<3)out.push({l:'amber',k:'energi',t:'Lite energi over tid',d:`Snittet for energi de siste 14 dagene er ${nb(e)} av 5.`});
+  if(m<3)out.push({l:'amber',k:'humør',t:'Humøret har vært lavt',d:`Snittet for humør de siste 14 dagene er ${nb(m)} av 5. Lavt humør og irritabilitet kan henge sammen med for lite energi.`});
+  const tr=r.filter(x=>x.train);
+  if(tr.length>=3){
+   const meals=tr.reduce((s,x)=>s+x.meals,0)/tr.length;
+   if(meals<3)out.push({l:'amber',k:'mat',t:'Få måltider på treningsdager',d:`Du har spist ${nb(meals)} hovedmåltider i snitt på treningsdager. Kroppen trenger mer, ikke mindre, når du trener.`});
+   const p=tr.filter(x=>x.post).length;
+   if(p/tr.length<0.5)out.push({l:'info',k:'mat',t:'Påfyll etter økta mangler ofte',d:`Bare ${p} av ${tr.length} økter de siste 14 dagene ble fulgt av mat. Påfyll hjelper kroppen å restituere.`});
+   const pf=tr.filter(x=>x.perf);
+   if(pf.length>=4&&pf.filter(x=>x.perf===1).length/pf.length>=0.5)out.push({l:'amber',k:'prestasjon',t:'Treningen føles tyngre',d:'Minst halvparten av øktene de siste 14 dagene har føltes tyngre enn vanlig. Dårligere fremgang er et kjent tegn på for lite energi.'});
+  }
+ }
+ const w=past(14).filter(x=>x.worry).length;
+ if(w>=3)out.push({l:'amber',k:'tanker',t:'Mye tanker om mat og kropp',d:`Du har krysset av for dette ${w} dager de siste 14 dagene. Du trenger ikke stå i det alene.`});
+ const m28=past(28),sick=m28.filter(x=>x.sick).length,inj=m28.filter(x=>x.injury).length;
+ if(sick>=2)out.push({l:'amber',k:'syk',t:'Ofte syk',d:`${sick} sykedager de siste fire ukene. Hyppige infeksjoner kan være et tegn på at kroppen ikke får nok energi.`});
+ if(inj>=2)out.push({l:'amber',k:'skade',t:'Ofte skadet',d:`${inj} dager med skade de siste fire ukene. Gjentatte skader kan henge sammen med for lite energi.`});
+ const o={red:0,amber:1,info:2};
+ return out.sort((a,b)=>o[a.l]-o[b.l]);
+}
+const needTalk=sig=>sig.some(s=>s.l==='red')||sig.filter(s=>s.l==='amber').length>=2||sig.some(s=>s.k==='tanker');
+
+function recs(){
+ const t=get(today())||blank(),wk=past(7),out=[];
+ const tr=past(14).filter(x=>x.train),post=tr.length?tr.filter(x=>x.post).length/tr.length:1;
+ if(t.worry)out.push(['f-mens','Snakk med noen','Tanker om mat og kropp blir lettere å bære når du deler dem med noen du stoler på.']);
+ if(t.energy&&t.energy<=2)out.push(['f-rest','Lytt til kroppen','Lite energi i dag? En rolig økt eller hviledag kan være det smarteste valget.']);
+ if(!t.pre&&!t.train)out.push(['f-food','Spis før trening','Et lite måltid 1–3 timer før gir deg energi til økta.']);
+ if(post<0.6)out.push(['f-rest','Fyll på etter økta','Spis noe med karbohydrater og protein innen et par timer etter trening.']);
+ if(t.water<6)out.push(['f-train','Drikk jevnlig','Små mengder ofte holder deg i balanse gjennom dagen.']);
+ if(wk.filter(x=>x.train).length>=6)out.push(['f-mens','Planlegg hvile','Du har trent nesten hver dag denne uka. Hviledager er en del av treningen.']);
+ out.push(['f-rest','Sov godt','Søvn er når kroppen bygger seg opp igjen etter trening.']);
+ out.push(['f-food','Spis variert','Mat fra flere grupper gir kroppen det den trenger for å vokse og prestere.']);
+ return out.slice(0,3);
+}
+
+function viewStart(){
+ const ch=(v,l)=>`<button class="chip" data-o="cyc" data-v="${v}" aria-pressed="${O.cyc===v}">${l}</button>`;
+ return `${IC.logo}<h2>Velkommen til Helhet</h2><p class="sub">Appen hjelper deg å se sammenhengen mellom trening, mat, syklus og hvordan du har det, så du kan prestere og ha det bra over tid.</p>
+ <label class="lb" for="oname">Hva vil du kalles?</label><input type="text" id="oname" value="${esc(O.name)}" maxlength="30" autocomplete="given-name">
+ <label class="lb" for="oage">Alder <small>valgfritt</small></label><input type="number" id="oage" inputmode="numeric" min="10" max="99" value="${esc(O.age)}">
+ <label class="lb">Menssyklus</label>
+ <div class="chips">${ch('yes','Jeg har mens')}${ch('none','Har ikke fått mens ennå')}${ch('off','Vil ikke logge dette')}</div>
+ ${O.cyc==='yes'?`<button class="tog" role="switch" data-o="hc" aria-checked="${O.hc}"><span>Jeg bruker hormonell prevensjon<small>P-piller, p-stav, hormonspiral og lignende</small></span><i></i></button>`:''}
+ <p class="fine" style="margin-top:16px">Appen teller ikke kalorier og spør aldri om vekt. Alt du logger blir bare lagret på denne enheten.</p>
+ <button class="btn" id="startBtn">Kom i gang</button>
+ <button class="btn ghost" id="demo">Se et eksempel først</button>`;
+}
+
+function viewHjem(){
+ const t=get(today())||blank(),cd=cycleDay(),sig=signals();
+ const hi=new Date().getHours(),greet=hi<10?'God morgen':hi<18?'Hei':'God kveld';
+ const items=[
+  ['rest','f-rest','Restitusjon',t.sleep?`Søvn ${t.sleep}/5`:'Ikke logget',!!t.sleep],
+  ['train','f-train','Trening',t.train?`${t.train.min} min`:'Ingen økt',!!t.train],
+  ...(S.cycle?[['mens','f-mens','Mens',S.noMen?'Ikke startet':cd?`Dag ${cd}`:'Ikke logget',S.noMen||!!cd]]:[]),
+  ['food','f-food','Kosthold',t.meals?`${t.meals} måltid${t.meals>1?'er':''}`:'Ikke logget',t.meals>0]
+ ];
+ const warn=sig.filter(s=>s.l!=='info').length;
+ const mood=t.energy?(t.energy<=2?['Ta det med ro i dag','Du har lite energi. Spis jevnt gjennom dagen, og husk at hvile også er trening.']:['Klar for en god dag!','Husk å spise og drikke jevnlig, så har du energi til å prestere og ha det bra.']):['Hvordan har du det i dag?','Logg humør og energi, så tilpasser appen rådene til deg.'];
+ return `${S.sample?`<div class="banner"><span>Du ser eksempeldata for Anna.</span><button id="own">Start din egen</button></div>`:''}
+ <h2>${greet}${S.name?', '+esc(S.name):''}!</h2><p class="sub">Hvordan har du det i dag?</p>
+ <h3>Din dag</h3>
+ <div class="day" style="grid-template-columns:repeat(${items.length},minmax(0,1fr))">${items.map(([ic,f,n,v,done])=>`<button data-go="logg"><span class="c ${f}${done?' done':''}">${IC[ic]}</span><b>${n}</b><small>${v}</small></button>`).join('')}</div>
+ <div class="card msg" style="margin-top:14px">${IC.sun}<div><b>${mood[0]}</b><p>${mood[1]}</p></div></div>
+ ${warn?`<button class="tog" data-go="innsikt" style="background:var(--p-mens)"><span><b>${warn} signal${warn>1?'er':''} å følge med på</b><small>Se Innsikt for detaljer</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`:''}
+ <h3>Anbefalt for deg</h3>
+ <div class="recs">${recs().map(([f,b,p])=>`<div class="rec ${f}"><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+ <h3>Dagens motivasjon</h3>
+ <div class="quote">Du gjør så godt du kan med det du har i dag. Det er nok.<small>Energi fra mat og riktig timing gir bedre utbytte av treningen.</small></div>`;
+}
+
+function viewLogg(){
+ if(!D){const g=get(draftDate);D={...blank(),...(g||{}),train:g&&g.train?{...g.train}:null}}
+ const exists=!!get(draftDate);
+ const chips=(name,vals,cur,lab=v=>v)=>`<div class="chips" role="group">${vals.map(v=>`<button class="chip" data-set="${name}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${lab(v)}</button>`).join('')}</div>`;
+ const tog=(name,label,hint)=>`<button class="tog" role="switch" data-tog="${name}" aria-checked="${!!D[name]}"><span>${label}${hint?`<small>${hint}</small>`:''}</span><i></i></button>`;
+ const t=D.train;
+ return `<h2>${draftDate===today()?'Logg dagen':'Endre '+fmt(draftDate)}</h2><p class="sub">Det tar under ett minutt. Hopp over det du ikke vet.</p>
+ <label class="lb" for="ldate">Dato</label><input type="date" id="ldate" value="${draftDate}" max="${today()}">
+ <label class="lb">Trening</label>
+ <div class="chips" role="group"><button class="chip" data-train="" aria-pressed="${!t}">Hviledag</button>${TYPES.map(v=>`<button class="chip" data-train="${v}" aria-pressed="${!!(t&&t.type===v)}">${v}</button>`).join('')}</div>
+ ${t?`<label class="lb">Varighet</label><div class="step"><button data-min="-15" aria-label="Kortere">−</button><output>${t.min} min</output><button data-min="15" aria-label="Lengre">+</button></div>
+ <label class="lb">Hvor hardt?</label>${chips('int',['lett','middels','hard'],t.int,v=>v[0].toUpperCase()+v.slice(1))}
+ <label class="lb">Hvordan føltes økta?</label>${chips('perf',[1,2,3],D.perf,v=>PERF[v])}
+ ${tog('pre','Spiste før økta','Et måltid eller mellommåltid 1–3 timer før')}${tog('post','Spiste etter økta','Innen et par timer etter')}`:''}
+ <label class="lb">Hovedmåltider</label>${chips('meals',[0,1,2,3,4,5],D.meals)}
+ <label class="lb">Mellommåltider</label>${chips('snacks',[0,1,2,3,4],D.snacks)}
+ <label class="lb">Væske <small>glass</small></label><div class="step"><button data-water="-1" aria-label="Ett glass mindre">−</button><output>${D.water} glass</output><button data-water="1" aria-label="Ett glass mer">+</button></div>
+ <label class="lb">Humør${D.mood?`<small>${FACE_LAB[D.mood]}</small>`:''}</label><div class="faces" role="group">${[1,2,3,4,5].map(v=>`<button data-set="mood" data-v="${v}" aria-pressed="${D.mood===v}" aria-label="${FACE_LAB[v]}">${face(v,40)}</button>`).join('')}</div>
+ <label class="lb">Energi <small>1 = helt tom, 5 = full av energi</small></label>${chips('energy',[1,2,3,4,5],D.energy)}
+ <label class="lb">Søvn i natt <small>1 = veldig dårlig, 5 = veldig god</small></label>${chips('sleep',[1,2,3,4,5],D.sleep)}
+ <label class="lb">Kroppen og hodet</label>
+ ${tracksCycle()?tog('period','Mens i dag','Huk av alle dagene du blør'):''}${tog('sick','Syk','For eksempel forkjølet eller influensa')}${tog('injury','Skadet','Vondt som stopper eller begrenser treningen')}
+ ${tog('worry','Jeg har tenkt mye på mat, vekt eller kropp','Det er lov å kjenne på. Appen sier ifra hvis det skjer ofte.')}
+ <button class="btn" id="saveLog">Lagre</button>
+ ${exists?`<button class="btn ghost danger" id="delDay">Slett denne dagen</button>`:''}`;
+}
+
+function viewHistorikk(){
+ const keys=Object.keys(L()).sort().reverse().slice(0,60);
+ return `<h2>Logg</h2><p class="sub">Trykk på en dag for å endre den.</p>
+ ${keys.length?keys.map(k=>{const x=L()[k];const tags=[x.train?`${esc(x.train.type)}, ${x.train.min} min`:'Hviledag',`${x.meals} måltider`,`${x.water} glass`];if(x.period)tags.push('mens');if(x.sick)tags.push('syk');if(x.injury)tags.push('skadet');
+ return `<button class="tog" data-edit="${k}"><span><b>${k===today()?'I dag':fmt(k)}</b><small>${tags.join(' · ')}</small></span>${x.mood?face(x.mood,30):''}</button>`}).join(''):'<p class="card">Ingen dager logget ennå. Trykk + for å starte.</p>'}`;
+}
+
+function summary(){
+ const t=today(),d28=incl(28),tr=d28.filter(x=>x.train),sig=signals(),st=periodStarts().slice(-6);
+ const avg=(arr,k)=>{const a=arr.filter(x=>x[k]);return a.length?nb(a.reduce((s,x)=>s+x[k],0)/a.length):'–'};
+ const lines=[`Oppsummering fra Helhet, ${fmt(t)} ${parse(t).getFullYear()}`,`Navn: ${S.name||'–'}${S.age?', '+S.age+' år':''}`,'',`Siste 4 uker (${d28.length} dager logget):`,
+  `- Treningsøkter: ${tr.length} (snitt ${tr.length?Math.round(tr.reduce((s,x)=>s+x.train.min,0)/tr.length):0} min)`,
+  `- Hovedmåltider per dag: ${avg(d28,'meals')}`,`- Energi: ${avg(d28,'energy')} av 5 · Humør: ${avg(d28,'mood')} av 5 · Søvn: ${avg(d28,'sleep')} av 5`,
+  `- Sykedager: ${d28.filter(x=>x.sick).length} · Skadedager: ${d28.filter(x=>x.injury).length}`,`- Tretthetsbrudd siste 12 mnd: ${S.bsi>=2?'2 eller flere':S.bsi}`];
+ if(S.cycle){lines.push('','Menssyklus:');
+  if(S.noMen)lines.push('- Har ikke fått mens ennå');
+  else if(st.length){lines.push('- Mensstart: '+st.map(fmt).join(', '));const len=st.slice(1).map((k,i)=>diff(k,st[i]));if(len.length)lines.push('- Sykluslengder: '+len.join(', ')+' dager');lines.push(`- Dager siden siste mensstart: ${diff(t,st[st.length-1])}`)}
+  else lines.push('- Ingen mens registrert');
+  if(S.hc)lines.push('- Bruker hormonell prevensjon');}
+ const w=sig.filter(s=>s.l!=='info');
+ lines.push('','Signaler appen har fanget opp:',...(w.length?w.map(s=>'- '+s.t):['- Ingen']));
+ lines.push('','Appen stiller ikke diagnose. Tallene er egenrapporterte.');
+ return lines.join('\n');
+}
+
+function viewInnsikt(){
+ const sig=signals(),wk=incl(7),tr=incl(14).filter(x=>x.train);
+ const ml=incl(14);const meals=ml.length?nb(ml.reduce((s,x)=>s+x.meals,0)/ml.length):'–';
+ const cd=cycleDay(),worry=sig.some(s=>s.k==='tanker');
+ return `<h2>Din fremgang</h2><p class="sub">Siste fire uker</p>
+ <div class="card"><svg id="chart" role="img" aria-label="Energi, humør og treningsminutter de siste 28 dagene"></svg></div>
+ <div class="stats">
+  <div class="stat"><b>${wk.filter(x=>x.train).length}</b><span>økter siste 7 dager</span></div>
+  <div class="stat"><b>${meals}</b><span>hovedmåltider per dag</span></div>
+  <div class="stat"><b>${tr.length?Math.round(tr.filter(x=>x.post).length/tr.length*100)+' %':'–'}</b><span>økter med påfyll etter</span></div>
+  ${tracksCycle()?`<div class="stat"><b>${cd?'Dag '+cd:'–'}</b><span>i syklusen</span></div>`:`<div class="stat"><b>${wk.filter(x=>x.sleep>=4).length}</b><span>netter med god søvn</span></div>`}
+ </div>
+ <h3>Kroppens signaler</h3>
+ ${needTalk(sig)?`<div class="talk"><b>Snakk med noen du stoler på</b><p>${worry?'Det du har krysset av for kan handle om mer enn trening.':'Flere signaler kan tyde på at kroppen får for lite energi i forhold til treningen (RED-S).'} Det er vanlig, og det går an å gjøre noe med det.</p>
+ <ul><li>Fastlegen eller helsesykepleieren</li><li>Treneren eller en idrettsernæringsfysiolog</li><li>Foreldre eller en annen voksen</li></ul>
+ <p>Vil du snakke anonymt? ROS – Rådgivning om spiseforstyrrelser: <a href="tel:94817818">948 17 818</a> (nettros.no). Kors på halsen, for deg under 18: <a href="tel:80033321">800 33 321</a>.</p></div>`:''}
+ ${sig.length?sig.map(s=>`<div class="sig ${s.l}"><em>${{red:'Snakk med lege',amber:'Følg med',info:'Til info'}[s.l]}</em><b>${s.t}</b><p>${s.d}</p></div>`).join(''):'<div class="sig info"><b>Ingen varselsignaler nå</b><p>Fortsett å logge, så følger appen med for deg.</p></div>'}
+ <button class="btn" id="sumBtn">Lag oppsummering til legen</button>
+ <div id="sumBox"></div>
+ <p class="fine" style="margin-top:16px">Appen fanger opp mulige tegn på lav energitilgjengelighet, men stiller ikke diagnose. Varselsignalene bygger på Mountjoy et al. (2023) og De Souza et al. (2014).</p>`;
+}
+
+function viewMeg(){
+ const tog=(k,label,hint)=>`<button class="tog" role="switch" data-set-s="${k}" aria-checked="${!!S[k]}"><span>${label}<small>${hint}</small></span><i></i></button>`;
+ return `<h2>Meg</h2>
+ <label class="lb" for="nm">Navn</label><input type="text" id="nm" value="${esc(S.name||'')}" maxlength="30" autocomplete="given-name">
+ <label class="lb" for="ag">Alder</label><input type="number" id="ag" inputmode="numeric" min="10" max="99" value="${esc(S.age||'')}">
+ <label class="lb">Syklus</label>
+ ${tog('cycle','Følg menssyklusen','Slå av hvis du ikke vil logge det')}
+ ${S.cycle?tog('noMen','Jeg har ikke fått mens ennå',''):''}
+ ${S.cycle&&!S.noMen?tog('hc','Jeg bruker hormonell prevensjon','Påvirker hvordan syklusen tolkes'):''}
+ <label class="lb">Tretthetsbrudd siste 12 måneder</label>
+ <div class="chips" role="group">${[[0,'Ingen'],[1,'Ett'],[2,'To eller flere']].map(([v,l])=>`<button class="chip" data-bsi="${v}" aria-pressed="${S.bsi===v}">${l}</button>`).join('')}</div>
+ <div class="card" style="margin-top:18px"><b>Om appen</b><p class="fine" style="font-size:15px;margin:6px 0 0">Helhet er en prototype laget i en skoleoppgave om RED-S (Relative Energy Deficiency in Sport). Målet er å fremme helse og gi unge utøvere kunnskap om sammenhengen mellom trening, mat, syklus og velvære. RED-S kan ramme alle som trener, uansett kjønn. Appen teller ikke kalorier og spør aldri om vekt.</p></div>
+ <h3>Kilder</h3>
+ <ul class="src">
+  <li>Thomas, D. T., Erdman, K. A. &amp; Burke, L. M. (2016). Nutrition and athletic performance. <i>Medicine &amp; Science in Sports &amp; Exercise, 48</i>(3), 543–568.</li>
+  <li>Mountjoy, M. mfl. (2023). 2023 International Olympic Committee’s (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs). <i>British Journal of Sports Medicine, 57</i>(17), 1073–1097.</li>
+  <li>De Souza, M. J. mfl. (2014). 2014 Female Athlete Triad Coalition consensus statement on treatment and return to play of the female athlete triad. <i>British Journal of Sports Medicine, 48</i>(4), 289.</li>
+  <li>Nutbeam, D. (2000). Health literacy as a public health goal. <i>Health Promotion International, 15</i>(3), 259–267.</li>
+  <li>World Health Organization (1986). <i>Ottawa Charter for Health Promotion</i>.</li>
+ </ul>
+ <button class="btn ghost" id="reset">${confirmReset?'Trykk igjen for å slette alt':'Slett alle data'}</button>
+ <button class="btn ghost" id="demo">Last inn eksempeldata</button>
+ <p class="fine">Alt lagres bare i denne nettleseren. Ingenting sendes noe sted.</p>`;
+}
+
+function drawChart(){
+ const svg=$('#chart');if(!svg)return;
+ const W=svg.clientWidth;if(!W)return;
+ const H=190,pl=4,pr=58,pt=12,pb=24,iw=W-pl-pr,ih=H-pt-pb,t=today(),N=28;
+ const days=[...Array(N)].map((_,i)=>shift(t,i-N+1)),bw=iw/N;
+ const x=i=>pl+bw*i+bw/2,y=v=>pt+ih-(v-1)/4*ih;
+ let h='';
+ [1,3,5].forEach(v=>h+=`<line x1="${pl}" x2="${pl+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`);
+ days.forEach((k,i)=>{const d=get(k);if(d&&d.train){const bh=Math.min(d.train.min,120)/120*ih*.55;h+=`<rect x="${pl+bw*i+bw*.18}" y="${pt+ih-bh}" width="${bw*.64}" height="${bh}" rx="2" fill="var(--p-train)" stroke="var(--vio)" stroke-opacity=".3"/>`}
+  if(d&&d.period&&tracksCycle())h+=`<circle cx="${x(i)}" cy="${pt+ih+6}" r="2.5" fill="var(--pink)"/>`});
+ const ends=[];
+ const line=(k,col)=>{let p='',last=null;days.forEach((d,i)=>{const v=(get(d)||{})[k];if(v){p+=(p?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);last=[i,v]}});
+  if(!p)return'';ends.push([k,col,last]);return`<path d="${p}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(last[0])}" cy="${y(last[1])}" r="4" fill="${col}"/>`};
+ h+=line('energy','var(--vio)')+line('mood','var(--green)');
+ if(ends.length===2&&Math.abs(y(ends[0][2][1])-y(ends[1][2][1]))<16){const up=ends[0][2][1]>=ends[1][2][1]?0:1;ends[up].off=-8;ends[1-up].off=12}
+ ends.forEach(([k,col,l],j)=>{const off=ends[j].off??4;h+=`<text x="${x(l[0])+8}" y="${y(l[1])+off}" font-size="13" font-weight="700" fill="${col}">${k==='mood'?'Humør':'Energi'}</text>`});
+ h+=`<text x="${pl}" y="${H-4}" font-size="13" fill="var(--mut)">${fmt(days[0])}</text><text x="${pl+iw}" y="${H-4}" font-size="13" fill="var(--mut)" text-anchor="end">I dag</text><text x="${pl+iw+8}" y="${pt+ih-2}" font-size="13" fill="var(--mut)">Økter</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+}
+const ro=new ResizeObserver(drawChart);
+
+function render(keepScroll){
+ const top=scr.scrollTop;
+ scr.innerHTML={start:viewStart,hjem:viewHjem,logg:viewLogg,historikk:viewHistorikk,innsikt:viewInnsikt,meg:viewMeg}[tab]();
+ $('#nav').hidden=tab==='start';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+ const c=$('#chart');ro.disconnect();if(c){ro.observe(c);drawChart()}
+ scr.scrollTop=keepScroll?top:0;
+}
+function go(t){tab=t;confirmReset=false;render()}
+function openLog(k){draftDate=k||today();D=null;go('logg')}
+
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;if(b.dataset.tab==='logg')openLog();else go(b.dataset.tab)});
+scr.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const ds_=b.dataset;
+ if(ds_.o){if(ds_.o==='cyc'){O.cyc=ds_.v;if(O.cyc!=='yes')O.hc=false}else O.hc=!O.hc;render(true);return}
+ if(b.id==='startBtn'){S={...SET0,name:O.name.trim(),age:O.age,cycle:O.cyc!=='off',noMen:O.cyc==='none',hc:O.hc};save();toast('Velkommen!');openLog();return}
+ if(b.id==='own'){S={...SET0};O={name:'',age:'',cyc:'yes',hc:false};try{localStorage.removeItem(KEY)}catch(e){}go('start');return}
+ if(ds_.go){if(ds_.go==='logg')openLog();else go(ds_.go);return}
+ if(ds_.edit){openLog(ds_.edit);return}
+ if('train' in ds_){const v=ds_.train;D.train=v?{type:v,min:D.train?.min||60,int:D.train?.int||'middels'}:null;if(!v){D.pre=false;D.post=false;D.perf=0}render(true);return}
+ if(ds_.min){D.train.min=Math.max(15,Math.min(300,D.train.min+ +ds_.min));render(true);return}
+ if(ds_.water){D.water=Math.max(0,Math.min(20,D.water+ +ds_.water));render(true);return}
+ if(ds_.set){const k=ds_.set,v=ds_.v;if(k==='int')D.train.int=v;else D[k]=D[k]===+v&&['mood','energy','sleep','perf'].includes(k)?0:+v;render(true);return}
+ if(ds_.tog){D[ds_.tog]=!D[ds_.tog];render(true);return}
+ if(ds_.setS){S[ds_.setS]=!S[ds_.setS];if(!S.cycle){S.hc=false;S.noMen=false}if(S.noMen)S.hc=false;save();render(true);return}
+ if(ds_.bsi){S.bsi=+ds_.bsi;save();render(true);return}
+ if(b.id==='saveLog'){S.logs[draftDate]={...D};save();D=null;toast('Lagret');go('hjem');return}
+ if(b.id==='delDay'){delete S.logs[draftDate];save();D=null;toast('Dagen er slettet');go('historikk');return}
+ if(b.id==='sumBtn'){$('#sumBox').innerHTML='<label class="lb" for="sumTxt">Vis eller send dette til legen</label><textarea id="sumTxt" readonly></textarea><button class="btn ghost" id="copyBtn">Kopier teksten</button>';$('#sumTxt').value=summary();$('#sumTxt').scrollIntoView({block:'nearest'});return}
+ if(b.id==='copyBtn'){const ta=$('#sumTxt');const fb=()=>{ta.focus();ta.select();toast('Teksten er merket, kopier den')};try{navigator.clipboard.writeText(ta.value).then(()=>toast('Kopiert'),fb)}catch(err){fb()}return}
+ if(b.id==='reset'){if(!confirmReset){confirmReset=true;render(true);return}S={...SET0,name:S.name,age:S.age,cycle:S.cycle,noMen:S.noMen,hc:S.hc};save();toast('Alle logger er slettet');go('hjem');return}
+ if(b.id==='demo'){S=sample();save();toast('Eksempeldata lastet');go('hjem');return}
+});
+scr.addEventListener('input',e=>{
+ if(e.target.id==='oname')O.name=e.target.value;
+ if(e.target.id==='oage')O.age=e.target.value;
+});
+scr.addEventListener('change',e=>{
+ const id=e.target.id;
+ if(id==='ldate'&&e.target.value){draftDate=e.target.value>today()?today():e.target.value;D=null;render(true)}
+ if(id==='nm'){S.name=e.target.value.trim();save();toast('Lagret')}
+ if(id==='ag'){S.age=e.target.value;save();render(true);toast('Lagret')}
+});
+render();
+}
+</script>
+</body>
+</html>
