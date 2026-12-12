@@ -115,7 +115,7 @@ textarea{width:100%;min-height:260px;font-size:14px;line-height:1.45;border:1.5p
 <div class="wrap">
  <section class="intro">
   <h1>Helhet</h1>
-  <p>En prototype av appen fra RED-S-oppgaven. Du logger trening, måltider, væske, søvn, syklus og hvordan du har det, og appen gir råd og sier ifra når signalene peker mot for lite energi.</p>
+  <p>En prototype av appen fra RED-S-oppgaven, laget for kvinnelige utholdenhetsutøvere. Du logger trening, måltider, væske, søvn, syklus og hvordan du har det, og appen gir råd og sier ifra når signalene peker mot for lite energi.</p>
   <ul>
    <li><b>Hjem</b> viser dagen din og råd tilpasset det du har logget.</li>
    <li><b>+</b> åpner loggen for i dag.</li>
@@ -148,7 +148,7 @@ const today=()=>{const d=new Date();d.setHours(12,0,0,0);return ds(d)};
 const MON=['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
 const fmt=s=>{const d=parse(s);return d.getDate()+'. '+MON[d.getMonth()]};
 const nb=(n,d=1)=>n.toFixed(d).replace('.',',');
-const TYPES=['Løping','Styrke','Fotball','Håndball','Svømming','Langrenn','Dans','Turn','Sykkel','Annet'];
+const TYPES=['Løping','Langrenn','Sykkel','Svømming','Orientering','Skiskyting','Triatlon','Roing','Styrke','Annet'];
 const PERF=['','Tyngre enn vanlig','Som vanlig','Lettere enn vanlig'];
 const blank=()=>({train:null,perf:0,meals:0,snacks:0,pre:false,post:false,water:0,mood:0,energy:0,sleep:0,period:false,sick:false,injury:false,worry:false});
 const SET0={v:2,name:'',age:'',cycle:true,noMen:false,hc:false,bsi:0,sample:false,logs:{}};
@@ -158,7 +158,7 @@ function sample(){
  const logs={},t=today();
  for(let i=-70;i<0;i++){
   const k=shift(t,i),recent=i>=-14,tr=rnd()<0.68;
-  logs[k]={...blank(),train:tr?{type:pick(['Løping','Styrke','Fotball','Langrenn']),min:pick([45,60,75,90]),int:pick(['lett','middels','hard'])}:null,
+  logs[k]={...blank(),train:tr?{type:pick(['Løping','Langrenn','Løping','Styrke','Sykkel']),min:pick([45,60,75,90]),int:pick(['lett','middels','hard'])}:null,
    perf:tr?(recent?pick([1,1,2]):pick([2,2,3])):0,
    meals:recent?2+Math.round(rnd()*2):3+Math.round(rnd()),snacks:Math.round(rnd()*2),pre:tr&&rnd()<0.7,post:tr&&rnd()<(recent?0.3:0.8),
    water:recent?4+Math.round(rnd()*3):6+Math.round(rnd()*3),mood:recent?2+Math.round(rnd()*1.6):3+Math.round(rnd()*2),
@@ -262,6 +262,7 @@ function recs(){
  if(t.water<6)out.push(['f-train','Drikk jevnlig','Små mengder ofte holder deg i balanse gjennom dagen.']);
  if(wk.filter(x=>x.train).length>=6)out.push(['f-mens','Planlegg hvile','Du har trent nesten hver dag denne uka. Hviledager er en del av treningen.']);
  out.push(['f-rest','Sov godt','Søvn er når kroppen bygger seg opp igjen etter trening.']);
+ out.push(['f-food','Nyt maten','Mat er energi, men også glede og fellesskap. Det finnes ingen forbudt mat.']);
  out.push(['f-food','Spis variert','Mat fra flere grupper gir kroppen det den trenger for å vokse og prestere.']);
  return out.slice(0,3);
 }
@@ -387,14 +388,15 @@ function viewMeg(){
  ${S.cycle&&!S.noMen?tog('hc','Jeg bruker hormonell prevensjon','Påvirker hvordan syklusen tolkes'):''}
  <label class="lb">Tretthetsbrudd siste 12 måneder</label>
  <div class="chips" role="group">${[[0,'Ingen'],[1,'Ett'],[2,'To eller flere']].map(([v,l])=>`<button class="chip" data-bsi="${v}" aria-pressed="${S.bsi===v}">${l}</button>`).join('')}</div>
- <div class="card" style="margin-top:18px"><b>Om appen</b><p class="fine" style="font-size:15px;margin:6px 0 0">Helhet er en prototype laget i en skoleoppgave om RED-S (Relative Energy Deficiency in Sport). Målet er å fremme helse og gi unge utøvere kunnskap om sammenhengen mellom trening, mat, syklus og velvære. RED-S kan ramme alle som trener, uansett kjønn. Appen teller ikke kalorier og spør aldri om vekt.</p></div>
+ <div class="card" style="margin-top:18px"><b>Om appen</b><p class="fine" style="font-size:15px;margin:6px 0 0">Helhet er en prototype laget i en oppgave om RED-S (Relative Energy Deficiency in Sport), rettet mot kvinnelige utholdenhetsutøvere. Målet er å styrke helsekompetanse og egenmestring: å forstå sammenhengen mellom energiinntak, treningsbelastning og kroppens signaler, med et budskap som rommer helse, prestasjon og matglede. RED-S kan ramme alle som trener. Appen er et supplement til, ikke en erstatning for, oppfølging fra trener, helsesykepleier og lege. Appen teller ikke kalorier og spør aldri om vekt.</p></div>
  <h3>Kilder</h3>
  <ul class="src">
-  <li>Thomas, D. T., Erdman, K. A. &amp; Burke, L. M. (2016). Nutrition and athletic performance. <i>Medicine &amp; Science in Sports &amp; Exercise, 48</i>(3), 543–568.</li>
+  <li>Thomas, D. T., Erdman, K. A. &amp; Burke, L. M. (2016). Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and the American College of Sports Medicine: Nutrition and athletic performance. <i>Journal of the Academy of Nutrition and Dietetics, 116</i>(3), 501–528.</li>
+  <li>Carey, C. C. mfl. (2025). Exploring food choice influences in athletes and active populations in Ireland. <i>Current Developments in Nutrition, 9</i>(3), 104568.</li>
   <li>Mountjoy, M. mfl. (2023). 2023 International Olympic Committee’s (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs). <i>British Journal of Sports Medicine, 57</i>(17), 1073–1097.</li>
   <li>De Souza, M. J. mfl. (2014). 2014 Female Athlete Triad Coalition consensus statement on treatment and return to play of the female athlete triad. <i>British Journal of Sports Medicine, 48</i>(4), 289.</li>
   <li>Nutbeam, D. (2000). Health literacy as a public health goal. <i>Health Promotion International, 15</i>(3), 259–267.</li>
-  <li>World Health Organization (1986). <i>Ottawa Charter for Health Promotion</i>.</li>
+  <li>World Health Organization. (1986). <i>Ottawa charter for health promotion</i>.</li>
  </ul>
  <button class="btn ghost" id="reset">${confirmReset?'Trykk igjen for å slette alt':'Slett alle data'}</button>
  <button class="btn ghost" id="demo">Last inn eksempeldata</button>
