@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kornbladet</title>
+<style>
+:root{--bg:#fff;--ink:#17251f;--mut:#56665e;--line:#d5ddd8;--brand:#14513f;--on:#fff;--rye:#f2c84b;--soft:#eef3f0}
+@media(prefers-color-scheme:dark){:root{--bg:#111a16;--ink:#e9f0ec;--mut:#a3b3ab;--line:#2d3b34;--brand:#1b5c49;--soft:#1a2620}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+a{color:inherit}.w{max-width:1120px;margin:auto;padding:0 18px}
+.demo{background:var(--rye);color:#2b2305;font-size:14px;padding:6px 0}
+header{background:var(--brand);color:var(--on)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding-top:16px;padding-bottom:12px}
+.logo{font:700 34px/1 Georgia,serif;text-decoration:none;margin-right:auto}
+input,textarea,select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:4px;padding:8px 12px;max-width:100%}
+button{cursor:pointer}.pri{background:var(--brand);color:var(--on);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--rye);outline-offset:2px}
+nav.w{display:flex;flex-wrap:wrap;gap:2px 20px;padding-bottom:10px}nav a{text-decoration:none;padding:5px 0;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--rye)}
+main.w{padding-top:24px;padding-bottom:56px;min-height:60vh}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance;margin:0}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:30px 24px}
+.card{grid-column:span 2;min-width:0;text-decoration:none;overflow-wrap:anywhere}.card.lead{grid-column:span 4}.card.half{grid-column:span 3}
+.card svg,.art svg{display:block;width:100%;height:auto;border-radius:4px;margin-bottom:10px}
+.card h2{font-size:23px}.lead h2{font-size:clamp(30px,4.6vw,48px)}.card:hover h2{text-decoration:underline;text-decoration-thickness:2px}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 0}
+.last{grid-column:span 2;background:var(--soft);padding:18px;border-radius:4px;align-self:start}.last h2{font-size:21px}
+.last a{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}.last a:first-of-type{margin-top:12px}.last a:hover{text-decoration:underline}
+.art{max-width:720px;margin:auto;overflow-wrap:anywhere}.art h1{font-size:clamp(32px,6vw,50px)}.ing{font-size:20px;font-weight:600}
+.art svg{margin-top:20px}.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+form.ed{max-width:640px;display:grid;gap:16px}label{display:grid;gap:5px;font-weight:600}
+.sec{font-size:32px;margin-bottom:22px}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:14px}
+@media(max-width:760px){.grid .card,.grid .last{grid-column:1/-1}#q{width:100%}.top form{width:100%}}
+</style></head><body>
+<div class="demo"><div class="w">Demo: Kornbladet er en oppdiktet avis. Steder, personer og saker finnes ikke.</div></div>
+<header><div class="w top"><a class="logo" href="#/">Kornbladet</a>
+<form id="s" role="search"><input id="q" type="search" placeholder="Søk i saker" aria-label="Søk i saker"></form></div>
+<nav class="w" id="n" aria-label="Seksjoner"></nav></header>
+<main class="w" id="m" tabindex="-1" style="outline:0"></main>
+<footer><div class="w">Kornbladet er et demoprosjekt uten tilknytning til noen avis.</div></footer>
+<script>
+const SEKS=["Nyheter","Sport","Kultur","Næringsliv","Meninger"];
+const BASE=[
+["bru","Nyheter","elv","Gangbrua over Storelva åpner igjen etter to år","Fra lørdag kan skolebarna i Åkervik igjen gå korteste vei til skolen.","I to år har omveien vært nesten tre kilometer. Nå er dekket skiftet, og rekkverket er hevet.\n\nKommunen inviterer til åpning klokken 12, med kaffe på begge sider av elva.\n\n– Vi har savnet den hver eneste morgen, sier Tuva Kornmo, som bor ved brufestet.",35],
+["skole","Nyheter","by","Elevene får velge farge på den nye skolen","Tre forslag er igjen, og det grønne leder.","Alle klassene ved Åkervik skole har stemt i første runde. Den siste avstemningen holdes før vinterferien.\n\nArkitekten har lovet å følge resultatet.",80],
+["buss","Nyheter","vei","Kveldsbussen får to nye avganger","Siste buss fra sentrum går nå klokken 23.15.","De nye avgangene er en prøveordning på seks måneder. Etterpå avgjør passasjertallene om de blir værende.",150],
+["fotball","Sport","bane","Snudde kampen på fire minutter","Storelv IL lå under 0–2, men vant 3–2 på hjemmebane.","Det så mørkt ut ved pause. Så scoret innbytter Jon Rugås to ganger, før kapteinen avgjorde på overtid.\n\n– Jeg husker egentlig bare lyden, sier Rugås.",210],
+["ski","Sport","skog","Lysløypa er klar for sesongen","De frivillige har lagt fem kilometer med spor.","Løypa er åpen hver dag til klokken 22. Hunder er velkomne i den ytterste runden.",400],
+["kor","Kultur","by","Bygdekoret fyller låven for tiende gang","Billettene til årets konsert ble borte på en formiddag.","Koret setter derfor opp en ekstra forestilling på søndag. Årets program er viser fra kornbygdene, med nye arrangementer.",520],
+["bok","Kultur","elv","Samlet hundre historier om elva","Ny bok bygger på samtaler med folk langs Storelva.","Forfatteren brukte tre år på arbeidet. Historiene spenner fra tømmerfløting til nattlige badeturer.",1500],
+["bakeri","Næringsliv","by","Bakeriet flytter inn i den gamle banken","Hvelvet blir lager for surdeigen.","Temperaturen i hvelvet er jevn hele året, og det passer deigen godt. Bakeriet ansetter fire nye medarbeidere.",700],
+["korn","Næringsliv","aker","Bøndene satser på gamle kornsorter","Åtte gårder går sammen om egen mølle.","Mølla skal stå klar til høsten. Målet er å selge melet direkte til bakerier i nærheten.",1700],
+["leder","Meninger","aker","Leder: La benkene stå","Et sentrum uten sitteplasser er bare en gjennomfartsåre.","Kommunen vurderer å fjerne seks benker for å spare vedlikehold. Det er en dårlig byttehandel.\n\nBenkene er stedet der folk møtes uten å måtte kjøpe noe.",900]
+].map(([id,s,b,t,i,x,min])=>({id,s,b,t,i,x,d:Date.now()-min*6e4}));
+const $=q=>document.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+let mem={};
+const get=k=>{try{return JSON.parse(localStorage.getItem("kb_"+k))||[]}catch{return mem[k]||[]}},
+ put=(k,v)=>{mem[k]=v;try{localStorage.setItem("kb_"+k,JSON.stringify(v))}catch{}};
+const all=()=>[...get("egne"),...BASE].sort((a,b)=>b.d-a.d);
+const tid=d=>{const m=Math.round((Date.now()-d)/6e4);return m<1?"nå nettopp":m<60?m+" min siden":m<1440?(h=>h+(h==1?" time":" timer")+" siden")(Math.floor(m/60)):new Date(d).toLocaleDateString("nb-NO",{day:"numeric",month:"long"})};
+const SC={
+elv:'<path fill="#6f9a7f" d="M0 170Q200 110 400 165T800 140V450H0z"/><path fill="#3f7f97" d="M0 290Q250 240 420 300T800 280V450H0z"/><path d="M90 300Q400 120 710 300" fill="none" stroke="#7a3b2a" stroke-width="14"/><path d="M60 300H740M200 300V238M300 300V215M400 300V210M500 300V215M600 300V238" stroke="#7a3b2a" stroke-width="10"/>',
+by:'<path fill="#7f9c8c" d="M0 230Q400 150 800 230V450H0z"/><path fill="#b4482f" d="M90 210h170v190H90z"/><path fill="#f0e3c4" d="M280 170h210v230H280z"/><path fill="#d9a53a" d="M510 230h200v170H510z"/><path fill="#33403a" d="M75 210l100-70 100 70zM265 170l120-80 120 80zM495 230l115-70 115 70zM0 400h800v50H0z"/><path fill="#2d4650" d="M120 250h40v50h-40zM190 250h40v50h-40zM315 215h45v60h-45zM410 215h45v60h-45zM545 270h45v45h-45zM630 270h45v45h-45zM360 320h50v80h-50z"/>',
+vei:'<path fill="#6d9474" d="M0 210Q300 150 800 220V450H0z"/><path fill="#454f4b" d="M350 200h60l260 250H90z"/><path d="M380 215v30M380 275v45M380 355v70" stroke="#f2c84b" stroke-width="9"/><rect x="420" y="190" width="190" height="105" rx="12" fill="#b4482f"/><path fill="#d8ebee" d="M435 208h45v36h-45zM490 208h45v36h-45zM545 208h50v36h-50z"/><circle cx="465" cy="298" r="18"/><circle cx="570" cy="298" r="18"/>',
+bane:'<path fill="#315f45" d="M0 190h800v60H0z"/><path fill="#4d9460" d="M0 240h800v210H0z"/><path d="M0 330h800M250 240V130h300v110" fill="none" stroke="#fff" stroke-width="9"/><circle cx="330" cy="370" r="30" fill="#fff"/><path d="M330 354l15 11-6 18h-18l-6-18z"/>',
+skog:'<path fill="#eef4f5" d="M0 260Q400 190 800 270V450H0z"/><path fill="#24513f" d="M120 110l70 200H50zM270 150l55 150H215zM590 90l80 220H510zM720 160l50 145H670z"/><path d="M360 450Q400 320 440 245M410 450Q430 320 455 245" fill="none" stroke="#9db4bc" stroke-width="6"/>',
+aker:'<circle cx="610" cy="120" r="50" fill="#f6d566"/><path fill="#6f9a7f" d="M0 220Q400 140 800 220V450H0z"/><path fill="#d9a53a" d="M0 270Q400 220 800 270V450H0z"/><path d="M100 450L330 250M250 450L370 247M400 450V245M550 450L430 247M700 450L470 250" stroke="#b27f22" stroke-width="7"/><path fill="#b4482f" d="M150 190h120v65H150z"/><path fill="#33403a" d="M138 190l72-48 72 48z"/>'};
+const pic=b=>`<svg viewBox="0 0 800 450" aria-hidden="true"><path fill="#c9dfe3" d="M0 0h800v450H0z"/>${SC[b]||SC.aker}</svg>`;
+const card=(a,c="")=>`<a class="card ${c}" href="#/sak/${a.id}">${pic(a.b)}<h2>${esc(a.t)}</h2><p class="meta">${esc(a.s)}, ${tid(a.d)}</p></a>`;
+const list=(h,l,tom)=>`<h1 class="sec">${esc(h)}</h1>`+(l.length?`<div class="grid">${l.map(a=>card(a)).join("")}</div>`:`<p>${tom}</p>`);
+function vis(){
+ let p;try{p=decodeURIComponent(location.hash.slice(2)).split("/")}catch{p=[""]}
+ const v=p[0],arg=p.slice(1).join("/"),A=all(),m=$("#m");let title="";
+ $("#n").innerHTML=[["","Forsiden"],...SEKS.map(s=>["seksjon/"+s,s]),["lagret","Lagret"],["skriv","Skriv sak"]].map(([h,t])=>`<a href="#/${encodeURI(h)}"${h===p.join("/")?' aria-current="page"':""}>${t}</a>`).join("");
+ if(v==="seksjon"&&SEKS.includes(arg)){title=arg;m.innerHTML=list(arg,A.filter(a=>a.s===arg),"Ingen saker her ennå.")}
+ else if(v==="sok"){title="Søk";const q=arg.toLowerCase();m.innerHTML=list(`Søk: ${arg}`,A.filter(a=>(a.t+a.i+a.x+a.s).toLowerCase().includes(q)),"Ingen treff. Prøv et kortere ord.")}
+ else if(v==="lagret"){title="Lagret";const l=get("lagret");m.innerHTML=list("Lagrede saker",A.filter(a=>l.includes(a.id)),"Du har ingen lagrede saker. Åpne en sak og velg «Lagre saken».")}
+ else if(v==="sak"){const a=A.find(a=>a.id===arg);if(!a){m.innerHTML="<h1>Fant ikke saken</h1><p><a href='#/'>Gå til forsiden</a></p>";document.title="Fant ikke saken – Kornbladet";return}
+  title=a.t;const egen=get("egne").some(e=>e.id===a.id),har=get("lagret").includes(a.id);
+  m.innerHTML=`<article class="art"><h1>${esc(a.t)}</h1><p class="ing">${esc(a.i)}</p><p class="meta">${esc(a.s)}, ${tid(a.d)}</p>${pic(a.b)}${a.x.split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join("")}<div class="act"><button id="l">${har?"Fjern fra lagrede":"Lagre saken"}</button>${egen?'<button id="x">Slett saken</button>':""}</div></article>`;
+  $("#l").onclick=()=>{const l=get("lagret");put("lagret",l.includes(a.id)?l.filter(i=>i!==a.id):[...l,a.id]);vis();$("#l").focus()};
+  if(egen)$("#x").onclick=()=>{if(confirm("Slette saken?")){put("egne",get("egne").filter(e=>e.id!==a.id));put("lagret",get("lagret").filter(i=>i!==a.id));location.hash="#/"}}}
+ else if(v==="skriv"){title="Skriv sak";m.innerHTML=`<h1 class="sec">Skriv sak</h1><form class="ed"><label>Tittel<input name="t" required maxlength="120"></label><label>Ingress<textarea name="i" rows="2" required></textarea></label><label>Brødtekst<textarea name="x" rows="9" required></textarea></label><label>Seksjon<select name="s">${SEKS.map(s=>`<option>${s}`).join("")}</select></label><label>Illustrasjon<select name="b"><option value="elv">Elv og bru<option value="by">Sentrum<option value="vei">Vei og buss<option value="bane">Fotballbane<option value="skog">Vinterskog<option value="aker">Åker</select></label><button class="pri">Publiser saken</button><p class="meta">Saken lagres bare i denne nettleseren.</p></form>`;
+  $(".ed").onsubmit=e=>{e.preventDefault();const a=Object.fromEntries(new FormData(e.target));a.id="e"+Date.now();a.d=Date.now();put("egne",[a,...get("egne")]);location.hash="#/sak/"+a.id}}
+ else{const [f,...r]=A;m.innerHTML=`<h1 hidden>Kornbladet</h1><div class="grid">${card(f,"lead")}<section class="last"><h2>Siste nytt</h2>${r.slice(0,6).map(a=>`<a href="#/sak/${a.id}">${esc(a.t)}<div class="meta">${tid(a.d)}</div></a>`).join("")}</section>${r.map((a,i)=>card(a,i<2?"half":"")).join("")}</div>`}
+ document.title=(title?title+" – ":"")+"Kornbladet";
+}
+$("#s").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();if(q)location.hash="#/sok/"+encodeURIComponent(q)};
+onhashchange=()=>{vis();scrollTo(0,0);$("#m").focus({preventScroll:true})};vis();
+</script></body></html>
